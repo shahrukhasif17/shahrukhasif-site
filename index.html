@@ -128,21 +128,52 @@ nav{display:flex;gap:4px;flex-wrap:wrap}
 nav a{text-decoration:none;font-size:16px;font-weight:500;padding:8px 14px;border-radius:999px;transition:background .2s}
 nav a:hover{background:rgba(127,127,127,.18)}
 
-/* hero */
-.hero{position:relative;height:min(100svh,1000px);min-height:600px;overflow:hidden;background:#222;color:#fff}
-.hero .ph{position:absolute;inset:-2%;transition:transform .9s cubic-bezier(.2,.7,.2,1);will-change:transform}
-.hero .ph img,.hero .ph svg{position:absolute;inset:0;width:100%;height:100%}
-.hero .ph img{object-fit:cover;object-position:50% 0%;animation:settle 2s cubic-bezier(.2,.7,.2,1) both}
-@keyframes settle{from{transform:scale(1.06)}}
-.hero .ph svg text{font-family:var(--marker);font-size:96px;fill:#fff}
-.hero .topfade{position:absolute;inset:0 0 auto;height:42%;background:linear-gradient(rgba(0,0,0,.45),transparent)}
-.hero .botfade{position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,rgba(0,0,0,.5))}
-.word{position:absolute;left:0;right:0;top:clamp(64px,9vh,110px);text-align:center;font-size:clamp(52px,9.6vw,150px);font-weight:600;letter-spacing:-.055em;line-height:1;text-shadow:0 2px 30px rgba(0,0,0,.25);animation:up 1s .1s cubic-bezier(.2,.7,.2,1) both;padding-inline:12px}
-@keyframes up{from{opacity:0;transform:translateY(30px)}}
-.latest{position:absolute;right:max(5vw,16px);bottom:clamp(28px,5vw,64px);width:min(330px,calc(100% - 32px));animation:up 1s .5s cubic-bezier(.2,.7,.2,1) both}
-.latest .t{display:flex;align-items:center;gap:12px;font-size:clamp(26px,2.4vw,32px);font-weight:500;letter-spacing:-.03em;line-height:1}
-.latest .t i{flex:none;width:38px;height:38px;border-radius:50%;background:var(--yellow);box-shadow:-8px 22px 0 -12px var(--yellow)}
-.latest p{font-size:17px;margin:10px 0 14px;color:#f2f2f2}
+/* SA 50 */
+#hdr:not(.solid) .brand{opacity:1;font-size:0}
+#hdr:not(.solid) .brand::before{content:'SA';font:700 27px Arial;letter-spacing:-.085em}
+#hdr:not(.solid) .brand::after{content:'';display:inline-block;width:7px;height:7px;background:var(--yellow);border-radius:50%;margin-left:3px}
+.optic{position:relative;isolation:isolate;overflow:hidden;color:#faf9f6;background:radial-gradient(ellipse 48% 73% at 73% 40%,#313438 0%,#17191b 52%,#0c0d0f 100%);display:grid;align-items:center;grid-template-columns:44% 56%;min-height:100svh;padding:84px 5vw 104px}
+.optic h1{font:600 min(9.35vw,164px)/.86 var(--sans);letter-spacing:-.078em;margin:24px 0 30px -.055em}
+.optic h1 span{color:var(--yellow)}
+.optic .bio{z-index:1}
+.optic .bio p{font-size:clamp(18px,1.55vw,25px);line-height:1.34;color:#cccdcf;letter-spacing:-.02em;max-width:21em;margin:0 0 26px}
+.optic .mono{font:500 11px/1.3 'Courier New',monospace;text-transform:uppercase;letter-spacing:.13em}
+.optic .meta{display:flex;align-items:center;gap:12px}
+.optic .meta::before{content:'';width:28px;height:1px;background:var(--yellow)}
+.optic .visual{width:min(58vw,81svh,960px);aspect-ratio:1;position:absolute;left:72%;top:48%;transform:translate(-50%,-50%)}
+.optic video{mask-image:radial-gradient(circle closest-side,#000 89%,transparent 100%);-webkit-mask-image:radial-gradient(circle closest-side,#000 89%,transparent 100%)}
+.optic canvas,.optic video,.optic img{width:100%;height:100%;position:absolute;inset:0}
+.optic img{object-fit:cover;border-radius:50%;transform:scale(.83)}
+.optic.supported img{visibility:hidden}
+.optic .desk{position:absolute;left:5%;bottom:24px;right:5%;display:flex;justify-content:space-between;align-items:center;border-top:1px solid #ffffff32;padding-top:16px}
+.optic .panel{display:none;align-items:center;gap:18px}
+.optic.supported .panel{display:flex}
+.optic button{width:42px;height:42px;border:1px solid #ffffff54;border-radius:50%;background:none;color:#fff;cursor:pointer;display:grid;place-items:center}
+.optic button:before{content:'';border:6px solid transparent;border-left:10px solid currentColor;width:0;height:0;margin-left:8px}
+.optic button.playing:before{width:4px;height:12px;border:0;border-inline:3px solid currentColor;margin:0}
+.optic button:hover{color:var(--yellow);border-color:currentColor}
+.optic input{margin:0;width:clamp(100px,18vw,360px);height:38px;accent-color:var(--yellow);cursor:ew-resize;appearance:none;background:linear-gradient(90deg,#eee 1px,transparent 1px) center / 4% 8px repeat-x}
+.optic input::-webkit-slider-thumb{appearance:none;height:22px;width:4px;background:var(--yellow)}
+.optic input::-moz-range-thumb{height:22px;width:4px;background:var(--yellow);border:0}
+.optic output{width:17em;color:#dadada;white-space:nowrap}
+.optic .storylink{color:#ccc;text-decoration:none}
+.optic .storylink span{color:var(--yellow);font-size:19px;margin-left:10px}
+@media(max-width:800px) and (orientation:portrait), (max-width:640px){
+ .optic{display:flex;flex-direction:column;justify-content:center;text-align:center;padding:78px 5vw 86px;background:radial-gradient(ellipse 80% 40% at 50% 42%,#33363b,#0c0d0f)}
+ .optic .bio{display:contents}
+ .optic .meta{order:1;font-size:10px}
+ .optic .meta::before{display:none}
+ .optic h1{order:2;font-size:13.1vw;margin:14px 0 0}
+ .optic h1 br{display:none}
+ .optic .visual{width:min(98vw,51svh);position:relative;transform:none;top:auto;left:auto;order:3;margin:-.3em 0}
+ .optic .bio p{order:4;font-size:clamp(16px,4.4vw,20px);max-width:20em;text-wrap:balance;margin:0 auto 18px}
+ .optic .pill{order:5;font-size:16px}
+ .optic .desk{padding-top:8px;bottom:12px;justify-content:center}
+ .optic.supported .storylink{display:none}
+ .optic .panel{width:100%;gap:12px}
+ .optic .panel output{font-size:10px;text-align:right;width:15em}
+ .optic input{flex:1}
+}
 
 /* hello */
 .hello .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 64px;align-items:start}
@@ -261,8 +292,6 @@ dialog button{position:fixed;top:18px;right:18px;width:48px;height:48px;border-r
   body{font-size:17px}
   nav a:not(:last-child){display:none}
   .eps{grid-template-columns:minmax(0,1fr)}
-  .latest{left:16px;right:16px;width:auto}
-  .hero .botfade{height:60%;background:linear-gradient(transparent,rgba(0,0,0,.75))}
   .items li{grid-template-columns:minmax(0,1fr);gap:2px}
   .art .draw path{stroke-width:5}
   .art{height:340px}
@@ -292,26 +321,28 @@ dialog button{position:fixed;top:18px;right:18px;width:48px;height:48px;border-r
 
 <main id="top">
 
-<!-- ============ HERO ============
-     Replace assets/hero.jpg with a high-resolution podcast behind-the-scenes shot when you have one.
-     The hand-drawn label sits on top of the photo; adjust its coordinates (in the <svg>) if you change the photo. -->
-<section class="hero">
-  <div class="ph" id="ph">
-    <img src="assets/hero.jpg" alt="Shahrukh Asif in a black jacket, looking up, in front of a graffiti wall" width="2400" height="2400" fetchpriority="high">
-    <svg class="draw" viewBox="0 0 2400 2400" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-      <path pathLength="1" d="M1090 690 C1180 600 1400 610 1450 760 C1500 920 1400 1060 1250 1070 C1090 1080 1010 950 1030 820 C1045 730 1120 670 1210 660" stroke="#fff" stroke-width="9"/>
-      <path pathLength="1" d="M860 800 C920 800 970 830 1010 880 M1010 880 l-60 -14 M1010 880 l2 -60" stroke="#fff" stroke-width="9"/>
-      <text x="880" y="790" text-anchor="end">ME</text>
-    </svg>
+<!-- ============ HERO • SA 50 ============ -->
+<section class="optic" aria-label="Introduction">
+  <div class="bio">
+    <div class="meta mono">YouTube strategy &nbsp; / &nbsp; Podcast host</div>
+    <h1>Shahrukh <br>Asif<span>.</span></h1>
+    <p>I study what makes people click on YouTube. On my podcast, I ask what makes people tick.</p>
+    <a class="pill light" href="#podcast"><span class="arr"><svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 2 14 8 5 14Z"/></svg></span>Explore the podcast</a>
   </div>
-  <div class="topfade"></div><div class="botfade"></div>
-  <h1 class="word">Shahrukh Asif</h1>
-  <div class="latest">
-    <div class="t"><i aria-hidden="true"></i>The Shahrukh Asif Podcast</div>
-    <p>Long conversations in Urdu and English. Latest: a psychiatrist who does stand-up.</p>
-    <a class="pill light" href="https://www.youtube.com/watch?v=3WCIahE9Phs"><span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>Watch it</a>
+  <div class="visual">
+    <img src="assets/hero.jpg" width="2400" height="2400" alt="Shahrukh Asif looking up in front of a graffiti wall" fetchpriority="high">
+    <canvas aria-hidden="true"></canvas>
+  </div>
+  <div class="desk">
+    <div class="panel">
+      <button type="button" aria-label="Play animation"></button>
+      <input type="range" min="0" max="800" value="0" aria-label="Scrub lens animation">
+      <output class="mono" aria-live="off">01 / Focus</output>
+    </div>
+    <a href="#story" class="storylink mono">My story <span>↓</span></a>
   </div>
 </section>
+<script src="assets/optic.js" defer></script>
 
 <section class="band hello">
   <div class="wrap">
@@ -531,9 +562,9 @@ dialog button{position:fixed;top:18px;right:18px;width:48px;height:48px;border-r
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  // Header turns solid once you scroll past the photo
+  // Header turns solid once you scroll past the lens
   const hdr = document.getElementById('hdr');
-  const onScroll = () => hdr.classList.toggle('solid', scrollY > innerHeight * 0.75);
+  const onScroll = () => hdr.classList.toggle('solid', scrollY > document.querySelector(".optic").offsetHeight - 72);
   addEventListener('scroll', onScroll, { passive: true });
   onScroll();
 
@@ -546,9 +577,9 @@ dialog button{position:fixed;top:18px;right:18px;width:48px;height:48px;border-r
     draws.forEach(d => seen.observe(d));
   } else draws.forEach(d => d.classList.add('in'));
 
-  // Pinned photos drift at different speeds as you scroll; hero photo follows the mouse a little
+  // Pinned photos drift at different speeds as you scroll
   const pins = [...document.querySelectorAll('.pin[data-depth]')].map(el => ({ el, d: +el.dataset.depth, r: el.style.transform }));
-  const ph = document.getElementById('ph');
+
   if (!calm) {
     let ticking = false;
     const drift = () => {
@@ -562,11 +593,6 @@ dialog button{position:fixed;top:18px;right:18px;width:48px;height:48px;border-r
     addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }, { passive: true });
     drift();
     if (fine) {
-      addEventListener('pointermove', e => {
-        if (scrollY > innerHeight) return;
-        const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
-        ph.style.transform = `translate3d(${(-x * 16).toFixed(1)}px,${(-y * 10).toFixed(1)}px,0)`;
-      }, { passive: true });
       for (const c of document.querySelectorAll('.tilt')) {
         c.addEventListener('pointermove', e => {
           const r = c.getBoundingClientRect();
