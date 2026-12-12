@@ -17,7 +17,7 @@
 <link rel="preload" as="image" href="assets/hero.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Permanent+Marker&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 
 <!-- Structured data: tells search engines and AI tools who you are. Update when facts change. -->
 <script type="application/ld+json">
@@ -76,549 +76,485 @@
 </script>
 
 <style>
-/* VOICE  a personal portfolio in the spirit of the reference: clean, confident, playful hand-drawn notes
-   IDEA   a creator's scrapbook: big Swiss type, photos pinned around it, marker scribbles in yellow
-   PICTURE full-screen portrait with a hand-drawn label; chapter titles with photos collaged around them
-   COLOUR white, near-black #1d1d1f, one yellow #ffe600, link blue #2a3cff (change in :root)
-   TYPE   Neue Haas Grotesk if licensed, else Helvetica Neue / Inter Tight; Permanent Marker for notes
-   LAYOUT photo hero, short hello, dark story section, big link list, podcast, photography, contact, giant name */
-:root{--white:#fff;--black:#1d1d1f;--yellow:#ffe600;--blue:#2a3cff;--grey:#6e6e73;--line:#e6e6e8;
-  --sans:"Neue Haas Grotesk Display Pro","Neue Haas Grotesk","Helvetica Neue","Inter Tight",Helvetica,Arial,sans-serif;
-  --marker:"Permanent Marker","Comic Sans MS",cursive}
-*{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--white);color:var(--black);font:400 19px/1.45 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
-img{max-width:100%;display:block}
-a{color:inherit}
-::selection{background:var(--yellow);color:var(--black)}
-h1,h2,h3{font-weight:500;letter-spacing:-.03em;line-height:1.02;margin:0;text-wrap:balance}
-h2{font-size:clamp(34px,4.4vw,56px)}
-h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.02em;line-height:1.12}
-p{margin:0 0 1em;max-width:58ch}
-.wrap{max-width:1240px;margin:0 auto;position:relative}
-.band{position:relative;padding-block:clamp(64px,9vw,130px);padding-inline:max(5vw,16px)}
-.grey{color:var(--grey)}
-.small{font-size:15px}
-.pill{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 22px 0 8px;border-radius:999px;border:1.5px solid currentColor;text-decoration:none;font-size:17px;font-weight:500;transition:background .2s,color .2s}
-.pill .arr{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;transition:transform .25s}
-.pill .arr svg{width:16px;height:16px}
-.pill:hover .arr{transform:translateX(4px)}
-.pill.blue{color:var(--blue)}
-.pill.light{color:#fff}
-.pill.light .arr{background:var(--yellow);color:var(--black)}
-a:focus-visible,button:focus-visible,summary:focus-visible{outline:3px solid var(--blue);outline-offset:4px;border-radius:12px}
-.slot{border:1.5px dashed #b9b9bf;border-radius:14px;color:var(--grey);font-size:15px;padding:14px 16px;background:#f6f6f7}
-.slot b{color:var(--black);font-weight:600}
-.slot code{font-size:13px;overflow-wrap:anywhere}
-.marker{font-family:var(--marker);font-weight:400;letter-spacing:.02em}
-
-/* hand-drawn strokes draw themselves in when seen */
-.draw path{fill:none;stroke-linecap:round;stroke-linejoin:round}
-.js .draw path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.2s cubic-bezier(.6,.1,.2,1)}
-.js .draw.in path{stroke-dashoffset:0}
-.js .draw.in path:nth-child(2){transition-delay:.5s}
-.js .draw.in path:nth-child(3){transition-delay:.7s}
-
-/* header */
-header{position:fixed;top:0;left:0;right:0;z-index:40;padding:14px max(5vw,16px);display:flex;justify-content:space-between;align-items:center;gap:12px;transition:background .3s,color .3s,box-shadow .3s;color:#fff}
-header.solid{background:rgba(255,255,255,.88);color:var(--black);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
-.brand{font-size:20px;font-weight:600;letter-spacing:-.03em;text-decoration:none;opacity:0;transition:opacity .3s}
-header.solid .brand{opacity:1}
-nav{display:flex;gap:4px;flex-wrap:wrap}
-nav a{text-decoration:none;font-size:16px;font-weight:500;padding:8px 14px;border-radius:999px;transition:background .2s}
-nav a:hover{background:rgba(127,127,127,.18)}
-
-/* hero */
-.hero{position:relative;height:min(100svh,1000px);min-height:600px;overflow:hidden;background:#222;color:#fff}
-.hero .ph{position:absolute;inset:-2%;transition:transform .9s cubic-bezier(.2,.7,.2,1);will-change:transform}
-.hero .ph img,.hero .ph svg{position:absolute;inset:0;width:100%;height:100%}
-.hero .ph img{object-fit:cover;object-position:50% 0%;animation:settle 2s cubic-bezier(.2,.7,.2,1) both}
-@keyframes settle{from{transform:scale(1.06)}}
-.hero .ph svg text{font-family:var(--marker);font-size:96px;fill:#fff}
-.hero .topfade{position:absolute;inset:0 0 auto;height:42%;background:linear-gradient(rgba(0,0,0,.45),transparent)}
-.hero .botfade{position:absolute;inset:auto 0 0;height:40%;background:linear-gradient(transparent,rgba(0,0,0,.5))}
-.word{position:absolute;left:0;right:0;top:clamp(64px,9vh,110px);text-align:center;font-size:clamp(52px,9.6vw,150px);font-weight:600;letter-spacing:-.055em;line-height:1;text-shadow:0 2px 30px rgba(0,0,0,.25);animation:up 1s .1s cubic-bezier(.2,.7,.2,1) both;padding-inline:12px}
-@keyframes up{from{opacity:0;transform:translateY(30px)}}
-.latest{position:absolute;right:max(5vw,16px);bottom:clamp(28px,5vw,64px);width:min(330px,calc(100% - 32px));animation:up 1s .5s cubic-bezier(.2,.7,.2,1) both}
-.latest .t{display:flex;align-items:center;gap:12px;font-size:clamp(26px,2.4vw,32px);font-weight:500;letter-spacing:-.03em;line-height:1}
-.latest .t i{flex:none;width:38px;height:38px;border-radius:50%;background:var(--yellow);box-shadow:-8px 22px 0 -12px var(--yellow)}
-.latest p{font-size:17px;margin:10px 0 14px;color:#f2f2f2}
-
-/* hello */
-.hello .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px 64px;align-items:start}
-.hello h2{font-size:clamp(40px,5.2vw,72px)}
-.hello p{font-size:clamp(19px,1.6vw,22px);color:#3a3a3c}
-.jump{text-align:center;padding:clamp(24px,4vw,48px) 16px clamp(56px,7vw,96px)}
-.jump b{display:block;font-size:clamp(26px,2.6vw,34px);font-weight:500;letter-spacing:-.03em}
-.jump i{display:block;width:30px;height:30px;border-radius:50%;background:var(--yellow);margin:14px auto;animation:bob 2.4s ease-in-out infinite}
-@keyframes bob{50%{transform:translateY(8px)}}
-.jump span{font-size:16px;color:var(--grey)}
-
-/* dark story */
-.story{background:var(--black);color:#fff;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);background-size:64px 64px}
-.chap+.chap{margin-top:clamp(80px,10vw,150px)}
-.art{position:relative;height:clamp(380px,46vw,600px)}
-.art .title{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none;z-index:2}
-.art .title>div{position:relative;text-align:center}
-.art h2{font-size:clamp(76px,15vw,210px);font-weight:600;letter-spacing:-.06em;line-height:.9}
-.art small{display:block;font-size:clamp(18px,1.8vw,24px);letter-spacing:-.01em;margin-bottom:6px;color:#d7d7da}
-.art .draw{position:absolute;overflow:visible;pointer-events:none}
-.art .draw path{stroke:var(--yellow);stroke-width:7}
-.ring{left:-14%;top:16%;width:128%;height:100%}
-.under{left:2%;bottom:-16%;width:96%;height:30%}
-.hl{display:inline-block;background:var(--yellow);color:var(--black);padding:0 .12em .04em;transform:rotate(-2deg)}
-.pin{position:absolute;width:clamp(120px,17vw,250px);border-radius:10px;overflow:hidden;box-shadow:0 24px 50px -18px rgba(0,0,0,.8);transition:transform .6s cubic-bezier(.2,.7,.2,1);will-change:transform;z-index:1}
-.pin img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
-.pin.wide img{aspect-ratio:16/9}
-.pin.wide{width:clamp(150px,22vw,320px)}
-.cap{position:absolute;font-family:var(--marker);color:var(--yellow);font-size:clamp(16px,1.6vw,22px);transform:rotate(-4deg);z-index:3;white-space:nowrap}
-.body{position:relative;z-index:3;display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:24px clamp(32px,5vw,80px);margin-top:clamp(24px,4vw,48px)}
-.body .lead{font-size:clamp(21px,1.9vw,26px);line-height:1.35;letter-spacing:-.015em}
-.body p{color:#c9c9ce}
-.items{list-style:none;padding:0;margin:0;border-top:1px solid rgba(255,255,255,.14)}
-.items li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.14)}
-.items b{font-weight:500;color:var(--yellow)}
-.items span{color:#d6d6da;font-size:17px}
-.story .slot{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.3);color:#b5b5ba}
-.story .slot b{color:#fff}
-
-/* big links */
-.links{padding-block:clamp(56px,8vw,110px)}
-.links a{display:flex;align-items:center;gap:18px;width:max-content;max-width:100%;text-decoration:none;color:var(--blue);font-size:clamp(30px,4.6vw,60px);font-weight:500;letter-spacing:-.035em;line-height:1.1;padding:10px 0;transition:gap .3s}
-.links a:nth-child(2){margin-left:auto}
-.links a:nth-child(3){margin-inline:auto}
-.links a .c{flex:none;display:grid;place-items:center;width:.85em;height:.85em;border-radius:50%;border:2px solid currentColor}
-.links a .c svg{width:45%;height:45%}
-.links a:hover{gap:30px}
-
-/* podcast */
-.pod-head{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:20px 64px;align-items:end;margin-bottom:clamp(32px,4vw,52px)}
-.pod-head p{color:#3a3a3c;margin:0}
-.tagrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-.tagrow span{font-size:15px;padding:5px 14px;border-radius:999px;border:1.5px solid var(--black)}
-.eps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);perspective:1000px}
-.ep{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.ep a.still{position:relative;display:block;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#eee}
-.ep a.still img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.ep:hover a.still img{transform:scale(1.04)}
-.pbtn{position:absolute;left:12px;bottom:12px;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);color:var(--black);transition:transform .25s}
-.pbtn svg{width:40%;margin-left:8%}
-.ep:hover .pbtn{transform:scale(1.1)}
-.ep .slot{aspect-ratio:16/9;display:grid;place-items:center;text-align:center}
-.ep h3{font-size:22px;margin:16px 0 6px}
-.ep p{font-size:16px;color:var(--grey);margin:0}
-
-.allh{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap;margin:clamp(48px,6vw,80px) 0 16px;padding-top:24px;border-top:1px solid var(--line)}
-.list{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 32px}
-.list a{display:grid;grid-template-columns:132px minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:16px;padding:12px 0;text-decoration:none;border-bottom:1px solid var(--line)}
-.list img{grid-row:1/3;width:132px;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;transition:transform .3s}
-.list a:hover img{transform:scale(1.04)}
-.list a:hover .et{color:var(--blue)}
-.et{font-size:17px;font-weight:500;line-height:1.3;letter-spacing:-.01em;transition:color .2s}
-.em{font-size:14px;color:var(--grey);margin-top:4px}
-.js .list li.more{display:none}
-.js .list.open li.more{display:block}
-.more-btn{margin-top:24px;background:none;cursor:pointer;font-family:inherit}
-.no-js .more-btn{display:none}
-/* photography */
-.photo{background:#f4f4f2}
-.ghead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
-.ghead p{color:#3a3a3c;margin:10px 0 0}
-.arrows{display:flex;gap:8px}
-.arrows button{width:50px;height:50px;border-radius:50%;border:1.5px solid var(--black);background:transparent;color:var(--black);cursor:pointer;display:grid;place-items:center;transition:background .2s,color .2s}
-.arrows button:hover{background:var(--black);color:#fff}
-.arrows svg{width:18px;height:18px}
-.gallery{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-right:calc(-1*max(5vw,16px));padding-bottom:6px}
-.gallery::-webkit-scrollbar{display:none}
-.gallery figure{flex:none;margin:0;scroll-snap-align:start;position:relative;height:clamp(260px,32vw,420px);border-radius:14px;overflow:hidden;cursor:zoom-in;background:#ddd}
-.gallery figure:last-child{margin-right:max(5vw,16px)}
-.gallery img{height:100%;width:auto;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.gallery figure:hover img{transform:scale(1.04)}
-.gallery figcaption{position:absolute;left:10px;bottom:10px;font-size:14px;font-weight:500;padding:4px 12px;border-radius:999px;background:rgba(255,255,255,.9)}
-dialog{border:0;padding:0;background:transparent;max-width:min(92vw,1400px);max-height:90vh}
-dialog::backdrop{background:rgba(20,20,22,.92)}
-dialog img{max-height:86vh;width:auto;border-radius:10px}
-dialog button{position:fixed;top:18px;right:18px;width:48px;height:48px;border-radius:50%;border:0;background:#fff;color:var(--black);font-size:24px;cursor:pointer}
-
-/* contact + footer */
-.contact .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:24px 64px;align-items:end}
-.contact p{color:#3a3a3c}
-.contact .slot{margin-top:18px}
-.foot{overflow:hidden;padding:0 max(2vw,8px)}
-.foot .meta{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:15px;color:var(--grey);max-width:1240px;margin:0 auto;padding:20px max(3vw,8px);border-top:1px solid var(--line)}
-.giant{font-size:15.2vw;font-weight:600;letter-spacing:-.06em;line-height:.8;color:var(--yellow);white-space:nowrap;text-align:center;margin:clamp(12px,2vw,24px) 0 -1.6vw;user-select:none}
-
-@media (max-width:900px){
-  .hello .wrap,.body,.pod-head,.contact .wrap{grid-template-columns:minmax(0,1fr)}
-  .eps{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .links a:nth-child(2),.links a:nth-child(3){margin-left:0}
+:root{--y:#ffe438;--paper:#f6f4ec;--ink:#151513;--pad:max(5vw,calc((100vw - 1480px)/2));--ease:cubic-bezier(.21,.83,.26,1);--ser:"Times New Roman",Times,serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+html:has(dialog[open]),html:has(header.open){overflow:hidden}
+body,h1,h2,h3,p,figure,ol{margin:0}
+body{font:400 18px/1.45 "Helvetica Neue","Inter Tight",Arial,sans-serif;letter-spacing:-.02em;background:var(--ink);color:white;-webkit-font-smoothing:antialiased}
+::selection{background:var(--y);color:black}
+a{text-decoration:none;color:inherit}
+button,input{border:0;color:inherit;background:none;padding:0;font:inherit;letter-spacing:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid #698aff;outline-offset:4px}
+img{display:block;width:100%;height:auto;object-fit:cover}
+[hidden]{display:none!important}
+.icon{height:21px;width:21px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linejoin:round;stroke-linecap:round;flex:none;vertical-align:middle}
+.up{transform:rotate(-45deg)}.down{transform:rotate(90deg)}.left{transform:rotate(180deg)}
+.micro,figcaption{font:500 11px/1.4 "SFMono-Regular","Courier New",monospace;text-transform:uppercase;letter-spacing:.105em}
+header{position:fixed;z-index:20;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:17px var(--pad);transition:background .38s,padding .38s}
+header.solid{background:#151513f5;padding-block:8px}
+#progress{position:absolute;bottom:0;left:0;width:100%;height:2px;background:var(--y);transform:scaleX(var(--progress,0));transform-origin:left}
+.brand svg{width:78px;height:48px;display:block}
+.brand path,.scribble path{stroke-dasharray:1;animation:trace 1.3s var(--ease) both}
+nav{display:flex;align-items:center;gap:36px;font-size:16px;font-weight:500}
+nav a{padding:8px 0;transition:color .26s}
+nav a:hover,nav a.current{color:var(--y)}
+nav a:last-child{border:1px solid #ffffff80;border-radius:40px;padding:8px 17px}
+#menu{display:none}
+.hero{height:100svh;min-height:620px;position:relative;overflow:hidden;isolation:isolate;padding:0 var(--pad);display:flex;align-items:center}
+.photo,.hero:after{position:absolute;inset:0;z-index:-2}
+.photo{transform:translate3d(0,var(--drift,0px),0)}
+.photo img{width:132%;position:absolute;left:0;top:50%;transform:translateY(-39%);animation:settle 2s var(--ease)}
+.hero:after{content:"";z-index:-1;background:linear-gradient(90deg,#07090cbe,transparent 68%),linear-gradient(#08091173,transparent 25%,transparent 58%,#050509c9)}
+.intro{margin-bottom:3vh}
+.place,.explore,.episode,.row,.cta,.roundlink,.lineup,.filters,.find,#saved,.tabs,footer,.rail,.herofoot{display:flex;align-items:center}
+.place{gap:10px}
+.place i{width:8px;height:8px;border-radius:100%;background:var(--y)}
+h1{font-size:min(11.2vw,19vh,180px);line-height:.94;letter-spacing:-.057em;margin:.13em 0 .18em -.055em}
+h1 span{display:block;overflow:hidden;padding-right:.14em}
+h1 b,h1 em{font-weight:600;display:inline-block;animation:lift 1.15s var(--ease) both;padding-bottom:.09em}
+em{font-family:var(--ser);font-weight:400;letter-spacing:-.048em}
+h1 em{font-size:1.12em;font-weight:400;color:var(--y);padding-inline:.045em .18em;animation-delay:.12s}
+h1 span+span{margin-top:-.14em}
+.intro p{font-size:clamp(18px,1.61vw,27px);line-height:1.31;letter-spacing:-.035em;animation:arrive 1s .38s var(--ease) both}
+.herofoot{position:absolute;bottom:5.6%;left:var(--pad);right:var(--pad);justify-content:space-between;animation:arrive 1s .5s var(--ease) both}
+.round{display:inline-grid;place-items:center;flex:none;width:46px;aspect-ratio:1;border:1px solid;border-radius:50%;transition:transform .4s var(--ease),background .35s,color .35s}
+.gold,.cta{color:var(--ink);background:var(--y);border-color:var(--y)}
+.explore,.episode{gap:16px}
+.episode .round{width:60px}
+.episode small,.episode strong{display:block}
+.episode strong{font-size:21px;letter-spacing:-.04em;font-weight:500}
+.episode>.icon{margin-left:10px}
+.episode:hover .round,.cover a:hover .round{transform:scale(1.14)}
+.explore:hover .round{transform:translateY(5px)}
+.section{padding:50px var(--pad) clamp(80px,10vw,165px);overflow:clip}
+.paper{background:var(--paper);color:var(--ink);--line:#1b1b152e}
+.ink{background:var(--ink);color:var(--paper);--line:#f6f4ec38}
+.rail,footer,.lineup,.filters{justify-content:space-between}
+.rail{border-bottom:1px solid var(--line);padding-bottom:18px}
+.rail span[lang]{font:20px serif}
+.split{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:8vw;margin-top:clamp(64px,8vw,120px)}
+.story{grid-template-columns:1.06fr 1fr}
+.polaroids{position:relative;width:81%;margin:auto;aspect-ratio:.91;perspective:1200px}
+.print,.print img,.print:after{position:absolute;inset:0;height:100%;width:100%}
+.print img,.print:after{transform:rotate(-5deg);background:white;padding:clamp(6px,.8vw,15px);padding-bottom:8%;box-shadow:0 1px 2px #1111,0 18px 45px #211d1426}
+.print img:nth-child(2){transform:rotate(8deg)}
+.print img:nth-child(3){transform:rotate(-4deg)}
+.print:after{content:'';background:transparent;padding:0;box-shadow:none;transition:transform .6s}
+.tape{position:absolute;top:-3%;left:32%;width:35%;height:8%;background:#ffe438df;transform:rotate(6deg);pointer-events:none;clip-path:polygon(0 0,100% 0,98% 15%,100% 25%,99% 42%,100% 59%,98% 78%,100% 100%,0 100%,1% 78%,0 64%,1% 46%,0 28%,2% 16%)}
+.scribble{position:absolute;width:31%;right:-20%;bottom:-6%;pointer-events:none;transform:rotate(-12deg);color:#2d43ef}
+.stack:not(.in) path{animation:none;stroke-dashoffset:1}
+.tabs{gap:8px;flex-wrap:wrap}
+.tabs button,#saved{font-size:15px;border:1px solid var(--line);border-radius:100px;padding:9px 19px;transition:background .3s,color .3s}
+.paper button[aria-pressed=true],.paper .round:hover{background:var(--ink);color:var(--paper)}
+.tabs button:hover,#saved:hover{border-color:currentColor}
+h2{font-size:clamp(64px,6.6vw,110px);font-weight:500;line-height:.96;letter-spacing:-.052em;text-wrap:balance}
+.chapters h2{margin:32px 0 26px}
+.chapters p,.show p,#contact p{font-size:clamp(18px,1.5vw,24px);line-height:1.45;color:#484741;max-width:39ch}
+.chapters p+p{margin-top:.8em}
+.row{gap:10px;margin-top:32px}
+.row .micro{margin-inline:12px}
+.ink em{color:var(--y)}
+.show h2{font-size:clamp(57px,6.2vw,106px)}
+.show p,#contact p{color:#cfcdc5;margin:28px 0 34px}
+.cta,.roundlink{gap:18px;justify-content:center;font-size:17px;font-weight:500;padding:15px 23px;border-radius:100px;width:fit-content;transition:background .28s,color .28s}
+.cta:hover,.ink .tabs [aria-pressed=true],.ink #saved[aria-pressed=true],.roundlink:hover,.ink button.round:hover{background:var(--paper);color:var(--ink)}
+.cover{position:relative;isolation:isolate;padding:7% 13% 6% 0}
+.cover a{display:block;position:relative;box-shadow:0 14px 35px #0007}
+.cover .round{position:absolute;bottom:6%;left:4%;width:clamp(42px,4vw,70px)}
+.vinyl{width:61%;aspect-ratio:1;border-radius:50%;position:absolute;right:0;top:0;z-index:-1;border:1px solid #666;background:repeating-radial-gradient(#10101022 1px,#0009 2px,transparent 3px),conic-gradient(#080809,#777 11%,#171718 19%,#444 22%,black 33%,#626262 49%,black 55%,#555 75%,#080809);transition:right 1s var(--ease),transform 1.6s var(--ease)}
+.feature:not(.in) .vinyl{right:23%;transform:rotate(-120deg)}
+.feature:hover .vinyl{right:-3%;transform:rotate(65deg)}
+.feature .row .micro{margin:0 auto 0 0}
+.archive{margin-top:clamp(85px,11vw,180px)}
+h3{font-size:clamp(42px,4.8vw,82px);font-weight:500;line-height:1;letter-spacing:-.065em}
+sup{font:normal .3em monospace;letter-spacing:0;color:var(--y);vertical-align:top}
+.find{gap:10px;border-bottom:1px solid var(--line);padding:10px 0}
+.find input{min-width:0;width:100%;font-size:17px;outline:none}
+.find:focus-within{border-color:var(--y)}
+.find input::placeholder{color:#aaa9a2}
+.filters{gap:10px;margin:36px 0 24px;flex-wrap:wrap}
+#saved{gap:7px}
+#saved .icon{width:16px}
+.status:empty{display:none}.status{color:#c0bfb9;font-size:16px;margin-bottom:12px}
+ol{list-style:none;padding:0}
+#eplist li{display:flex;align-items:center;border-top:1px solid var(--line);gap:20px;padding:18px 0}
+#eplist li:last-child{border-bottom:1px solid var(--line)}
+#eplist a{flex:1;display:grid;grid-template-columns:13% 1fr auto;align-items:center;gap:3vw}
+#eplist .et{font-size:clamp(20px,1.8vw,31px);letter-spacing:-.035em;line-height:1.16;max-width:36ch;transition:color .25s}
+#eplist .em{font-size:15px;color:#bfbdb5}
+#eplist button{width:44px;height:44px;display:grid;place-items:center}
+#eplist [aria-pressed=true] svg{fill:var(--y);color:var(--y)}
+#eplist img{transition:transform .5s var(--ease)}
+#eplist a:hover img{transform:rotate(-4deg) scale(1.08)}
+#eplist a:hover .et{color:var(--y)}
+.roundlink{border:1px solid var(--line);margin:36px auto 0}
+.empty{text-align:center;padding:48px 0}
+.photos-title{margin:64px 0 56px;align-items:end}
+.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:5vw 2.5vw}
+.gallery figure:nth-child(4n+1){grid-column:1/8}
+.gallery figure:nth-child(4n+2){grid-column:9/13;align-self:end}
+.gallery figure:nth-child(4n+3){grid-column:1/6;align-self:center}
+.gallery figure:nth-child(4n){grid-column:6/13}
+.gallery button{width:100%;display:block;overflow:hidden;cursor:zoom-in}
+.gallery img{transition:transform .85s var(--ease)}
+.gallery button:hover img{transform:scale(1.055)}
+.gallery figure:nth-child(6) img{aspect-ratio:4/5}
+figcaption{margin-top:12px}
+.gallery.grid{grid-template-columns:repeat(4,1fr);gap:28px 16px}
+.gallery.grid figure{grid-column:auto;align-self:start}
+.gallery.grid figure img{aspect-ratio:1}
+#contact{text-align:center;padding-bottom:32px;background:radial-gradient(ellipse at bottom,#2c2b25,transparent 78%)}
+#contact h2{margin-top:9vw;font-size:min(17vw,270px)}
+#contact p,#contact .cta{margin-inline:auto}
+footer{margin-top:10vw;padding-top:24px;border-top:1px solid var(--line)}
+dialog{color:white;background:none;width:min(92vw,1060px);max-width:none;max-height:98dvh;border:0;padding:0;--line:#ffffff66}
+dialog::backdrop{background:#080809f7}
+dialog form{display:flex;justify-content:end;margin-bottom:10px}
+dialog img{object-fit:contain;max-height:72dvh}
+dialog .row{margin-top:12px}
+dialog .micro{margin-right:auto!important}
+#video{aspect-ratio:16/9}
+iframe{width:100%;height:100%;border:0;display:block}
+dialog[open]{animation:arrive .4s var(--ease)}
+.js [data-enter]{opacity:0;transform:translateY(38px);transition:opacity .85s var(--ease),transform 1s var(--ease)}
+.js [data-enter].in{opacity:1;transform:none}
+@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes settle{from{transform:translateY(-39%) scale(1.065)}}
+@keyframes lift{from{transform:translateY(115%)}}
+@keyframes arrive{from{opacity:0;transform:translateY(18px)}}
+@media(max-aspect-ratio:1/1){
+.photo img{height:100%;width:100%;object-position:50% 50%;transform:none;top:0;animation:none}
+.hero{align-items:flex-start;padding-top:13svh}
+h1{font-size:13vw}h1 span{display:inline}h1 span+span{margin-left:-.095em}
+.intro{width:100%;text-align:center}.intro p{display:none}.place{justify-content:center}
+.hero:after{background:linear-gradient(#040404a6,transparent 37%,transparent 62%,#000c)}
 }
-@media (max-width:600px){
-  .list{grid-template-columns:minmax(0,1fr)}
-  .list a{grid-template-columns:112px minmax(0,1fr)}
-  .list img{width:112px}
-  .et{font-size:16px}
-  body{font-size:17px}
-  nav a:not(:last-child){display:none}
-  .eps{grid-template-columns:minmax(0,1fr)}
-  .latest{left:16px;right:16px;width:auto}
-  .hero .botfade{height:60%;background:linear-gradient(transparent,rgba(0,0,0,.75))}
-  .items li{grid-template-columns:minmax(0,1fr);gap:2px}
-  .art .draw path{stroke-width:5}
-  .art{height:340px}
-  .pin{width:118px}
-  .pin.wide{width:150px}
-  .cap{font-size:14px}
+@media(max-width:850px){
+:root{--pad:6vw}
+header{padding-block:10px}
+.brand svg{width:63px}
+#menu{display:flex;font-size:16px;align-items:center;gap:10px;padding:10px 0}
+#menu i,#menu i:after{display:block;height:1px;width:22px;background:currentColor;transition:transform .3s}
+#menu i{transform:translateY(-3px)}
+#menu i:after{content:'';transform:translateY(6px)}
+header.open #menu i{transform:rotate(45deg)}header.open #menu i:after{transform:rotate(-90deg)}
+nav{display:none;position:absolute;top:100%;left:0;width:100%;padding:6vw var(--pad) 64px;gap:0;flex-direction:column;align-items:stretch;font-size:clamp(32px,9vw,52px);letter-spacing:-.05em}
+header.open,header.open nav{background:var(--ink)}
+header.open nav{display:flex;max-height:calc(100dvh - 70px);overflow:auto}
+nav a,nav a:last-child{padding:11px 0;border:0;border-radius:0;border-top:1px solid #ffffff33;animation:arrive .45s var(--ease) backwards}
+nav a:nth-child(2){animation-delay:.05s}nav a:nth-child(3){animation-delay:.1s}nav a:nth-child(4){animation-delay:.15s}
+.split{grid-template-columns:1fr;gap:60px}
+.stack{width:min(80%,430px);margin:auto}
+.chapters h2{max-width:12ch}
+.section{padding-block:32px 76px}
+.story{gap:52px}
+.micro,figcaption{font-size:10px}
+.feature{width:min(100%,540px);margin:auto}
+.show h2,h2{font-size:clamp(54px,11.5vw,82px)}
+#eplist li{gap:8px}
+#eplist a{grid-template-columns:29% 1fr;gap:6px 14px}
+#eplist img{grid-row:1/3}
+#eplist .et{font-size:18px}
+#eplist .em{font-size:13px}
+#eplist button{width:32px}
+.lineup{flex-wrap:wrap;gap:26px}
+.filters{margin-top:24px;gap:15px}
+.tabs button,#saved{font-size:14px;padding:8px 14px}
+.gallery.grid{grid-template-columns:1fr 1fr}
 }
-@media (prefers-reduced-motion:reduce){
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  html{scroll-behavior:auto}
-  .js .draw path{stroke-dashoffset:0}
+@media(max-width:600px){
+.hero{min-height:550px;padding-top:max(80px,14svh)}
+h1{font-size:13.4vw;margin-top:14px}
+.herofoot{bottom:5%;align-items:start;gap:26px;flex-direction:column-reverse}
+.episode{width:100%;gap:14px;border-top:1px solid #ffffff69;padding-top:19px}
+.episode .round{width:51px}
+.episode strong{font-size:clamp(17px,5vw,21px)}
+.episode>.icon{margin-left:auto}
+.explore .round{width:33px}
+.explore{gap:10px}
+.find{width:100%}
+.photos-title{margin:44px 0 26px}
+.gallery:not(.grid){display:block}
+.gallery:not(.grid) figure+figure{margin-top:32px}
+.gallery:not(.grid) figure:nth-child(even){width:80%;margin-left:auto}
+.gallery:not(.grid) figure:nth-child(4n){margin-left:0}
+.gallery.grid{gap:25px 12px}
+figcaption{font-size:9px;letter-spacing:.05em}
+#contact h2{margin-top:68px;font-size:20vw}
+footer{margin-top:70px}
 }
+@media(max-height:540px) and (orientation:landscape){.hero{min-height:480px}.intro p{font-size:16px}h1{font-size:13vh}.episode .round{width:40px}}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+.js [data-enter]{opacity:1;transform:none}
+}
+/* Keep the portrait legible on bright displays. */
+.hero:after{background:linear-gradient(90deg,#07090cd4,transparent 68%),linear-gradient(#080911a0,transparent 32%,transparent 54%,#050509e0)}
+@media(max-aspect-ratio:1/1){
+ .hero:after{background:linear-gradient(#08080bbc,#07070760 22%,transparent 37%,transparent 61%,#050505de)}
+ .intro{text-shadow:0 2px 20px #0005}
+ .photo img{animation:portrait 2s var(--ease)}
+}
+@keyframes portrait{from{transform:scale(1.06)}}
+@media(prefers-reduced-motion:no-preference){
+ .in .tape{animation:stick .66s .32s var(--ease) backwards}
+ .in .print img:nth-child(2){animation:spread 1.1s var(--ease)}
+ .in .print img:nth-child(3){animation:spread .82s var(--ease)}
+ .rail:after{content:'';position:absolute;inset:auto 0 -1px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;opacity:.4;transition:transform 1.4s var(--ease)}
+ .rail.in:after{transform:scaleX(1)}
+ .rail{position:relative}
+ .gallery:not(.grid) figure:nth-child(even){transition-delay:.1s}
+}
+@keyframes spread{from{transform:rotate(0deg) scale(.92)}}
+@keyframes stick{from{clip-path:inset(0 100% 0 0);opacity:0}}
+@media(hover:hover) and (pointer:fine){
+ .print img{transition:rotate .55s var(--ease)}
+ .print:hover img:first-child{rotate:-6deg}
+ .print:hover img:nth-child(2){rotate:5deg}
+ .print:hover img:last-child{rotate:3deg}
+}
+
 </style>
 <script>document.documentElement.classList.add('js')</script>
-</head>
-<body>
-
-<header id="hdr">
-  <a class="brand" href="#top">Shahrukh Asif</a>
-  <nav aria-label="Main">
-    <a href="#story">My story</a>
-    <a href="#podcast">Podcast</a>
-    <a href="#photography">Photography</a>
-    <a href="#contact">Contact</a>
-  </nav>
-</header>
-
+</head><body>
+<svg style="display:none" xmlns="http://www.w3.org/2000/svg">
+<symbol id="arrow" viewBox="0 0 24 24"><path d="M3 12h17m-7-7 7 7-7 7"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 3 21 12 6 21Z" stroke="none" fill="currentColor"/></symbol>
+<symbol id="save" viewBox="0 0 24 24"><path d="M5 3h14v18l-7-5-7 5z"/></symbol>
+<symbol id="close" viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></symbol>
+<symbol id="look" viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></symbol>
+</svg>
+<header><a href="#top" class="brand" aria-label="Shahrukh Asif home"><svg viewBox="0 0 86 52" fill="none"><path pathLength="1" d="M36 12C48-3 9 12 11 18S44 24 29 32 0 42 5 34Q14 26 55 25M30 44Q50 13 64 4L51 44M32 34Q51 24 79 22" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="69" cy="36" r="4" fill="var(--y)"/></svg></a>
+<nav id="navigation"><a href="#story">My story</a><a href="#podcast">Podcast</a><a href="#photography">Photography</a><a href="#contact">Contact <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></a></nav>
+<button id="menu" aria-controls="navigation" aria-expanded="false">Menu <i></i></button>
+<div id="progress"></div></header>
 <main id="top">
-
-<!-- ============ HERO ============
-     Replace assets/hero.jpg with a high-resolution podcast behind-the-scenes shot when you have one.
-     The hand-drawn label sits on top of the photo; adjust its coordinates (in the <svg>) if you change the photo. -->
-<section class="hero">
-  <div class="ph" id="ph">
-    <img src="assets/hero.jpg" alt="Shahrukh Asif in a black jacket, looking up, in front of a graffiti wall" width="2400" height="2400" fetchpriority="high">
-    <svg class="draw" viewBox="0 0 2400 2400" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
-      <path pathLength="1" d="M1090 690 C1180 600 1400 610 1450 760 C1500 920 1400 1060 1250 1070 C1090 1080 1010 950 1030 820 C1045 730 1120 670 1210 660" stroke="#fff" stroke-width="9"/>
-      <path pathLength="1" d="M860 800 C920 800 970 830 1010 880 M1010 880 l-60 -14 M1010 880 l2 -60" stroke="#fff" stroke-width="9"/>
-      <text x="880" y="790" text-anchor="end">ME</text>
-    </svg>
-  </div>
-  <div class="topfade"></div><div class="botfade"></div>
-  <h1 class="word">Shahrukh Asif</h1>
-  <div class="latest">
-    <div class="t"><i aria-hidden="true"></i>The Shahrukh Asif Podcast</div>
-    <p>Long conversations in Urdu and English. Latest: a psychiatrist who does stand-up.</p>
-    <a class="pill light" href="https://www.youtube.com/watch?v=3WCIahE9Phs"><span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>Watch it</a>
-  </div>
+<section class="hero" aria-labelledby="name">
+<div class="photo"><img src="assets/hero.jpg" fetchpriority="high" width="2400" height="2400" alt="Shahrukh Asif looking up in front of a colourful graffiti wall"></div>
+<div class="intro">
+<div class="micro place"><i></i> London, UK &nbsp; <time id="clock"></time></div>
+<h1 id="name"><span><b>Shahrukh</b></span> <span><em>Asif</em></span></h1>
+<p>YouTube strategist, photographer<br>and host of the Shahrukh Asif Podcast.</p>
+</div>
+<div class="herofoot">
+<a class="explore micro" href="#story"><span class="round"><svg aria-hidden="true" class="icon down"><use href="#arrow"/></svg></span>My story</a>
+<a class="episode" href="https://www.youtube.com/watch?v=3WCIahE9Phs" data-play><span class="round gold"><svg aria-hidden="true" class="icon play"><use href="#play"/></svg></span><span><small class="micro">Latest podcast &nbsp; / &nbsp; 1 HR 12 MIN</small><strong>When doctors do comedy</strong></span><svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></a>
+</div>
 </section>
 
-<section class="band hello">
-  <div class="wrap">
-    <h2>Hey, I’m Shahrukh</h2>
-    <div>
-      <p>I’m a video creator in London. I look after YouTube channels at Moonbug Entertainment, I host my own podcast, and I started out as a photographer. I love YouTube, and I’m interested in both sides of a good video: what makes someone click, and what makes them stay.</p>
-      <a class="pill blue" href="#story"><span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>Get to know me</a>
-    </div>
-  </div>
+<section class="section paper" id="story">
+<div class="rail micro" data-enter><span>01 &nbsp; / &nbsp; My story</span><span>Pakistan &nbsp; → &nbsp; London</span></div>
+<div class="split story">
+<div class="stack" data-enter>
+<div class="polaroids">
+<button class="print" aria-label="Show the next chapter"><img src="assets/photos/wedding.jpg" alt="A wedding portrait"><img src="assets/photos/portrait.jpg" alt="A birthday portrait"><img src="assets/photos/london-night.jpg" alt="London at night"></button>
+<span class="tape"></span>
+<svg class="scribble" viewBox="0 0 150 103"><path pathLength="1" d="M145 17C105 95 4 48 46 28S101 75 10 89M25 70 6 90 34 98" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/></svg>
+</div>
+</div>
+<div class="chapters" data-enter>
+<div class="tabs" aria-label="Choose a chapter" role="group"><button aria-pressed="true">Past</button><button aria-pressed="false">Present</button><button aria-pressed="false">Future</button></div>
+<div id="chapters" aria-live="polite">
+<article><h2>It started with <em>a camera.</em></h2><p>For more than six years, I photographed weddings, products and interiors. Then I started filming. I even shot a London-to-Dubai travelogue on a Samsung S9.</p><p>In 2017, I put my own work on YouTube. Suddenly I had a second question to answer. Once I’d got the shot, how could I get someone to watch it?</p></article>
+<article hidden><h2>What makes <em>us stay?</em></h2><p>My videos helped me land a job at Moonbug Entertainment. I now look after YouTube channels, working on thumbnails, audience analytics and short-form video.</p><p>After years of listening to a podcast or two a day, I wanted to ask my own questions. Now I find the guests, film the conversations and edit every episode.</p></article>
+<article hidden><h2>Still <em>curious.</em></h2><p>I want to take on bigger YouTube projects and sit down with people who make me rethink something I was sure about.</p><p>I’ve also started building small apps. It feels a bit like picking up a camera for the first time.</p></article>
+</div>
+<div class="row"><button class="round prev" aria-label="Previous chapter"><svg aria-hidden="true" class="icon left"><use href="#arrow"/></svg></button><button class="round next" aria-label="Next chapter"><svg aria-hidden="true" class="icon right"><use href="#arrow"/></svg></button><span class="micro" id="count">01 / 03</span></div>
+</div></div></section>
+<section class="section ink" id="podcast">
+<div class="rail micro" data-enter><span>02 &nbsp; / &nbsp; The podcast</span><span>English &nbsp; + &nbsp; <span lang="ur">اردو</span></span></div>
+<div class="split show">
+<div data-enter>
+<h2>The Shahrukh<br>Asif <em>Podcast</em></h2>
+<p>Long conversations about starting over, the beliefs we inherit and what ambition costs. Mostly in Urdu and English, with room for a laugh.</p>
+<a class="cta" href="https://www.youtube.com/@shahrukhasif" target="_blank" rel="noopener">Subscribe on YouTube <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></a>
+</div>
+<div class="feature" data-enter>
+<div class="cover"><div class="vinyl" aria-hidden="true"></div>
+<a data-play href="https://www.youtube.com/watch?v=3WCIahE9Phs" aria-label="Watch the conversation with Dr Ahmed"><img src="assets/ep-dr-ahmed.jpg" width="1280" height="720" loading="lazy" alt="Who let this doctor do comedy?"><span class="round gold"><svg aria-hidden="true" class="icon play"><use href="#play"/></svg></span></a></div>
+<div class="row"><span class="micro" id="featureName">01 / 03 &nbsp; · &nbsp; Dr Ahmed</span><button class="round prev" aria-label="Previous featured episode"><svg aria-hidden="true" class="icon left"><use href="#arrow"/></svg></button><button class="round next" aria-label="Next featured episode"><svg aria-hidden="true" class="icon right"><use href="#arrow"/></svg></button></div>
+</div>
+</div>
+<div class="archive">
+<div class="lineup"><h3>Episodes <sup>21</sup></h3><label class="find"><svg aria-hidden="true" class="icon look"><use href="#look"/></svg><input type="search" id="query" aria-label="Search episodes" placeholder="Search episodes"></label></div>
+<div class="filters"><div class="tabs" role="group" aria-label="Filter episodes by topic"><button aria-pressed="true">All</button><button aria-pressed="false">Life abroad</button><button aria-pressed="false">Work</button><button aria-pressed="false">Mind</button><button aria-pressed="false">Family</button></div><button id="saved" aria-pressed="false"><svg aria-hidden="true" class="icon save"><use href="#save"/></svg> Saved <span>0</span></button></div>
+<p role="status" class="status"></p>
+<ol id="eplist">
+<li data-topic="Mind Work" data-guest="Dr Ahmed psychiatrist stand-up"><a href="https://www.youtube.com/watch?v=3WCIahE9Phs" data-play><img src="assets/eps/3WCIahE9Phs.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">Somehow, This Counts as Life Advice | When Doctors Do Comedy</span><span class="em"><time datetime="2026-11-23">23 Nov 2026</time> · 1 hr 12 min</span></a><button aria-label="Save Somehow, This Counts as Life Advice | When Doctors Do Comedy" aria-pressed="false"><svg aria-hidden="true" class="icon save"><use href="#save"/></svg></button></li>
+<li data-topic="Life abroad" data-guest="Pakistan"><a href="https://www.youtube.com/watch?v=_CmrOG9emZY" data-play><img src="assets/eps/_CmrOG9emZY.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">Why We Miss Pakistan But Struggle to Live There Again</span><span class="em"><time datetime="2026-09-23">23 Sep 2026</time> · 1 hr 9 min</span></a><button aria-label="Save Why We Miss Pakistan But Struggle to Live There Again" aria-pressed="false"><svg aria-hidden="true" class="icon save"><use href="#save"/></svg></button></li>
+<li data-topic="Work Life abroad" data-guest="Google"><a href="https://www.youtube.com/watch?v=O6QkwrqA2iI" data-play><img src="assets/eps/O6QkwrqA2iI.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">How He Landed the Google Job from Islamabad</span><span class="em"><time datetime="2026-09-04">4 Sep 2026</time> · 1 hr 15 min</span></a><button aria-label="Save How He Landed the Google Job from Islamabad" aria-pressed="false"><svg aria-hidden="true" class="icon save"><use href="#save"/></svg></button></li>
+<li data-topic="Work Life abroad" data-guest="Royal Nawaab Mahboob"><a href="https://www.youtube.com/watch?v=RdBNVXjXb7Y" data-play><img src="assets/eps/RdBNVXjXb7Y.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">He Arrived at 15 — Built The World’s Biggest Pakistani Restaurant in the UK</span><span class="em"><time datetime="2026-07-28">28 Jul 2026</time> · 1 hr 17 min</span></a><button aria-label="Save He Arrived at 15 — Built The World’s Biggest Pakistani Restaurant in the UK" aria-pressed="false"><svg aria-hidden="true" class="icon save"><use href="#save"/></svg></button></li>
+<li data-topic="Work Mind" data-guest="Ahmed Khilji"><a href="https://www.youtube.com/watch?v=VizD6eyTnxI" data-play><img src="assets/eps/VizD6eyTnxI.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">“I Don’t Like My Own Ambition” — A 23-Year-Old Millionaire | Ahmed Khilji</span><span class="em"><time datetime="2026-06-25">25 Jun 2026</time> · 1 hr 45 min</span></a><button aria-label="Save “I Don’t Like My Own Ambition” — A 23-Year-Old Millionaire | Ahmed Khilji" aria-pressed="false"><svg aria-hidden="true" class="icon save"><use href="#save"/></svg></button></li>
+<li data-topic="Family Life abroad" data-guest=""><a href="https://www.youtube.com/watch?v=OY72kTGawcY" data-play><img src="assets/eps/OY72kTGawcY.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">Parenting Like Our Parents Is Failing — Raising Kids Between Two Cultures</span><span class="em"><time datetime="2026-06-16">16 Jun 2026</time> · 51 min</span></a><button aria-label="Save Parenting Like Our Parents Is Failing — Raising Kids Between Two Cultures" aria-pressed="false"><svg aria-hidden="true" class="icon save"><use href="#save"/></svg></button></li>
+<li data-topic="Work" data-guest=""><a href="https://www.youtube.com/watch?v=Owpurtmq2HA" data-play><img src="assets/eps/Owpurtmq2HA.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">Do You Still Call Your Boss “Sir”?</span><span class="em"><time datetime="2026-05-26">26 May 2026</time> · 1 hr 2 min</span></a><button aria-label="Save Do You Still Call Your Boss “Sir”?" aria-pressed="false"><svg aria-hidden="true" class="icon save"><use href="#save"/></svg></button></li>
+<li data-topic="Work Life abroad" data-guest=""><a href="https://www.youtube.com/watch?v=sD45AMaO1bM" data-play><img src="assets/eps/sD45AMaO1bM.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">She Left Karachi, Became a SVP at a London Bank — Then Told Me Why We’re All Broke</span><span class="em"><time datetime="2026-05-05">5 May 2026</time> · 54 min</span></a><button aria-label="Save She Left Karachi, Became a SVP at a London Bank — Then Told Me Why We’re All Broke" aria-pressed="false"><svg aria-hidden="true" class="icon save"><use href="#save"/></svg></button></li>
+<li data-topic="Work Life abroad" data-guest=""><a href="https://www.youtube.com/watch?v=NjgQtR4zfdQ" data-play><img src="assets/eps/NjgQtR4zfdQ.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">They Said I’d End Up a Watchman. I’m in London Now.</span><span class="em"><time datetime="2025-10-27">27 Oct 2025</time> · 1 hr 43 min</span></a><button aria-label="Save They Said I’d End Up a Watchman. I’m in London Now." aria-pressed="false"><svg aria-hidden="true" class="icon save"><use href="#save"/></svg></button></li>
+<li data-topic="Life abroad" data-guest=""><a href="https://www.youtube.com/watch?v=nlWzIL7GRl4" data-play><img src="assets/eps/nlWzIL7GRl4.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">My Life as a British Pakistani</span><span class="em"><time datetime="2025-09-23">23 Sep 2025</time> · 1 hr 27 min</span></a><button aria-label="Save My Life as a British Pakistani" aria-pressed="false"><svg aria-hidden="true" class="icon save"><use href="#save"/></svg></button></li>
+<li data-topic="Life abroad Work" data-guest=""><a href="https://www.youtube.com/watch?v=JRxhqjzFn1g" data-play><img src="assets/eps/JRxhqjzFn1g.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">She Got a Job in London on Day One. Without Trying.</span><span class="em"><time datetime="2025-09-16">16 Sep 2025</time> · 1 hr 37 min</span></a><button aria-label="Save She Got a Job in London on Day One. Without Trying." aria-pressed="false"><svg aria-hidden="true" class="icon save"><use href="#save"/></svg></button></li>
+<li data-topic="Family" data-guest=""><a href="https://www.youtube.com/watch?v=fPsXvkfbmBY" data-play><img src="assets/eps/fPsXvkfbmBY.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">Our Parents Are Not Our Duty</span><span class="em"><time datetime="2025-09-05">5 Sep 2025</time> · 1 hr 7 min</span></a><button aria-label="Save Our Parents Are Not Our Duty" aria-pressed="false"><svg aria-hidden="true" class="icon save"><use href="#save"/></svg></button></li>
+<li data-topic="Work Life abroad" data-guest=""><a href="https://www.youtube.com/watch?v=hab2Ml7xgH4" data-play><img src="assets/eps/hab2Ml7xgH4.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">£2.99 Viral Pehlwaan Biryani: The Story of Ustad Zafar Pehlwan on Ilford Lane</span><span class="em"><time datetime="2025-08-23">23 Aug 2025</time> · 1 hr 22 min</span></a><button aria-label="Save £2.99 Viral Pehlwaan Biryani: The Story of Ustad Zafar Pehlwan on Ilford Lane" aria-pressed="false"><svg aria-hidden="true" class="icon save"><use href="#save"/></svg></button></li>
+<li data-topic="Mind" data-guest=""><a href="https://www.youtube.com/watch?v=DTA3R64F3pU" data-play><img src="assets/eps/DTA3R64F3pU.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">Improve Your Communication and Emotional Intelligence — Adeel Hashmi on Building Real Connections</span><span class="em"><time datetime="2025-07-27">27 Jul 2025</time> · 1 hr 7 min</span></a><button aria-label="Save Improve Your Communication and Emotional Intelligence — Adeel Hashmi on Building Real Connections" aria-pressed="false"><svg aria-hidden="true" class="icon save"><use href="#save"/></svg></button></li>
+<li data-topic="Life abroad" data-guest=""><a href="https://www.youtube.com/watch?v=FisRVOhhLzo" data-play><img src="assets/eps/FisRVOhhLzo.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">Iranian Intelligence Stopped Me. I Wasn’t Ready.</span><span class="em"><time datetime="2025-07-05">5 Jul 2025</time> · 1 hr 30 min</span></a><button aria-label="Save Iranian Intelligence Stopped Me. I Wasn’t Ready." aria-pressed="false"><svg aria-hidden="true" class="icon save"><use href="#save"/></svg></button></li>
+<li data-topic="Mind" data-guest=""><a href="https://www.youtube.com/watch?v=H92Baubn8xQ" data-play><img src="assets/eps/H92Baubn8xQ.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">From Acting to Inner Growth — Farhan Ahmed Malhi’s Life Philosophy</span><span class="em"><time datetime="2025-06-19">19 Jun 2025</time> · 58 min</span></a><button aria-label="Save From Acting to Inner Growth — Farhan Ahmed Malhi’s Life Philosophy" aria-pressed="false"><svg aria-hidden="true" class="icon save"><use href="#save"/></svg></button></li>
+<li data-topic="Life abroad" data-guest=""><a href="https://www.youtube.com/watch?v=vk0gITx01Cc" data-play><img src="assets/eps/vk0gITx01Cc.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">Latest UK Immigration Updates and Changes in 2025</span><span class="em"><time datetime="2025-06-09">9 Jun 2025</time> · 1 hr 21 min</span></a><button aria-label="Save Latest UK Immigration Updates and Changes in 2025" aria-pressed="false"><svg aria-hidden="true" class="icon save"><use href="#save"/></svg></button></li>
+<li data-topic="Family Mind" data-guest=""><a href="https://www.youtube.com/watch?v=G3SatRHF-JY" data-play><img src="assets/eps/G3SatRHF-JY.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">IVF Myths, Family Struggles and New Beginnings: A Doctor’s Real Story</span><span class="em"><time datetime="2025-05-31">31 May 2025</time> · 1 hr 43 min</span></a><button aria-label="Save IVF Myths, Family Struggles and New Beginnings: A Doctor’s Real Story" aria-pressed="false"><svg aria-hidden="true" class="icon save"><use href="#save"/></svg></button></li>
+<li data-topic="Life abroad" data-guest=""><a href="https://www.youtube.com/watch?v=pFNuQDR6jlk" data-play><img src="assets/eps/pFNuQDR6jlk.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">Going Back to Pakistan Changed How I See Myself</span><span class="em"><time datetime="2025-05-15">15 May 2025</time> · 2 hr 8 min</span></a><button aria-label="Save Going Back to Pakistan Changed How I See Myself" aria-pressed="false"><svg aria-hidden="true" class="icon save"><use href="#save"/></svg></button></li>
+<li data-topic="Life abroad" data-guest=""><a href="https://www.youtube.com/watch?v=EPy2xFe5Nv8" data-play><img src="assets/eps/EPy2xFe5Nv8.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">Was Moving to the UK Worth What It Cost Me?</span><span class="em"><time datetime="2025-05-08">8 May 2025</time> · 49 min</span></a><button aria-label="Save Was Moving to the UK Worth What It Cost Me?" aria-pressed="false"><svg aria-hidden="true" class="icon save"><use href="#save"/></svg></button></li>
+<li data-topic="Mind Life abroad" data-guest=""><a href="https://www.youtube.com/watch?v=d-a6YF5n09s" data-play><img src="assets/eps/d-a6YF5n09s.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">I Couldn’t Speak One Full Sentence in English.</span><span class="em"><time datetime="2025-05-03">3 May 2025</time> · 1 hr 6 min</span></a><button aria-label="Save I Couldn’t Speak One Full Sentence in English." aria-pressed="false"><svg aria-hidden="true" class="icon save"><use href="#save"/></svg></button></li>
+</ol>
+<div class="empty" hidden><p></p><button class="roundlink">See all episodes <svg aria-hidden="true" class="icon right"><use href="#arrow"/></svg></button></div>
+<button id="more" class="roundlink">Show all 21 episodes <svg aria-hidden="true" class="icon down"><use href="#arrow"/></svg></button>
+</div>
 </section>
 
-<div class="jump"><b>My story</b><i aria-hidden="true"></i><span>Where I started, what I do now, and where I’m going.</span></div>
-
-<!-- ============ MY STORY: past, present, future ============ -->
-<section class="band story" id="story">
-  <div class="wrap">
-
-    <article class="chap" id="past">
-      <div class="art">
-        <div class="title"><div>
-          <small>Where it started</small>
-          <h2>Past</h2>
-          <svg class="draw ring" viewBox="0 0 200 100" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M30 22 C70 2 170 6 188 42 C204 78 140 98 86 96 C30 94 6 72 12 48 C18 26 60 14 110 14"/></svg>
-        </div></div>
-        <div class="pin" data-depth="-40" style="left:0;top:4%;transform:rotate(-6deg)"><img src="assets/photos/wedding.jpg" alt="" loading="lazy" width="1200" height="800"></div>
-        <div class="pin" data-depth="30" style="right:2%;top:0;transform:rotate(5deg)"><img src="assets/photos/london-night.jpg" alt="" loading="lazy" width="1200" height="1200"></div>
-        <div class="pin" data-depth="-25" style="left:8%;bottom:0;transform:rotate(4deg)"><img src="assets/photos/food.jpg" alt="" loading="lazy" width="1200" height="840"></div>
-        <div class="pin" data-depth="45" style="right:6%;bottom:2%;transform:rotate(-4deg)"><img src="assets/photos/interior-nursery.jpg" alt="" loading="lazy" width="800" height="1200"></div>
-        <span class="cap" style="left:2%;top:40%">shot these!</span>
-      </div>
-      <div class="body">
-        <div>
-          <p class="lead">My love of art is what got me started. First as a photographer and a social media coordinator, then as a filmmaker.</p>
-          <p>“Stay hungry, stay foolish” has always described me best. The most important thing for me is to keep learning and keep moving forward.</p>
-        </div>
-        <ul class="items">
-          <li><b>Photography</b><span>More than six years freelancing: products, interiors, fashion and weddings.</span></li>
-          <li><b>Video</b><span>Filming, directing and editing weddings, corporate videos, and a London-to-Dubai travelogue shot on a Samsung S9.</span></li>
-          <li><b>Social media</b><span>Built Minimal Moda, a Shopify store, end to end. Content and Google ads for Apna Des, a restaurant in East London.</span></li>
-          <li><b>2017</b><span>Started my own YouTube channel.</span></li>
-        </ul>
-      </div>
-    </article>
-
-    <article class="chap" id="present">
-      <div class="art">
-        <div class="title"><div>
-          <small>What I do now</small>
-          <h2>Present</h2>
-          <svg class="draw under" viewBox="0 0 200 40" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" vector-effect="non-scaling-stroke" d="M6 22 C50 10 120 8 194 18 M30 32 C80 24 140 24 180 30"/></svg>
-        </div></div>
-        <div class="pin wide" data-depth="-35" style="left:0;top:6%;transform:rotate(-5deg)"><img src="assets/ep-ahmed-khilji.jpg" alt="" loading="lazy" width="1280" height="720"></div>
-        <div class="pin wide" data-depth="40" style="right:0;bottom:4%;transform:rotate(4deg)"><img src="assets/ep-sound-confident.jpg" alt="" loading="lazy" width="1280" height="720"></div>
-        <span class="cap" style="right:4%;top:14%">my podcast</span>
-        <span class="cap" style="left:3%;bottom:10%">my thumbnails too</span>
-      </div>
-      <div class="body">
-        <div>
-          <p class="lead">By day I work on YouTube channels at Moonbug Entertainment. The rest of the time I make a podcast of my own.</p>
-          <p>My videos and the portfolio that grew out of them got me into Moonbug, and I’ve been there for about three years. The podcast came from years of listening, often one or two long conversations a day, until I wanted to ask my own questions.</p>
-        </div>
-        <ul class="items">
-          <!-- Don't name Moonbug channels, clients or internal results until cleared. -->
-          <li><b>Moonbug</b><span>YouTube Channel Coordinator. I manage large channels, read their performance data, develop content and thumbnail approaches, and work on short-form video.</span></li>
-          <li><b>Podcast</b><span>21 episodes in Urdu and English. I find the guests, interview them, film, edit, cut the reels, make the thumbnails and upload.</span></li>
-          <li><b>London</b><span>Where I live and work.</span></li>
-        </ul>
-      </div>
-    </article>
-
-    <!-- Draft copy based on your brief. Rewrite it in your own words. -->
-    <article class="chap" id="future">
-      <div class="art" style="height:clamp(280px,32vw,420px)">
-        <div class="title"><div>
-          <small>Where I’m going</small>
-          <h2><span class="hl">Future</span></h2>
-        </div></div>
-        <span class="cap" style="right:6%;top:18%">still being written</span>
-      </div>
-      <div class="body">
-        <div>
-          <p class="lead">More conversations, bigger YouTube work, and more things I make myself.</p>
-          <p>I want to keep working on the part of YouTube I enjoy most, keep finding people worth sitting down with, and keep building. I’ve started making small apps too.</p>
-        </div>
-        <div class="slot"><b>Draft: check this chapter.</b> I wrote it from your brief. Tell me what’s next for you in your own words, and share the GitHub repo so the app can go here.</div>
-      </div>
-    </article>
-
-  </div>
+<section class="section paper" id="photography">
+<div class="rail micro" data-enter><span>03 &nbsp; / &nbsp; Photography</span><span>Selected work &nbsp; (08)</span></div>
+<div class="lineup photos-title"><h2 data-enter>Photo <em>journal.</em></h2><div class="tabs" role="group" aria-label="Gallery layout"><button aria-pressed="true">Editorial</button><button aria-pressed="false">Grid</button></div></div>
+<div class="gallery">
+<figure data-enter><button aria-label="Enlarge photo 1"><img src="assets/photos/london-night.jpg" alt="A crowded London street at night under Christmas lights" loading="lazy" width="1200" height="1200"></button><figcaption>01 &nbsp; / &nbsp; London</figcaption></figure>
+<figure data-enter><button aria-label="Enlarge photo 2"><img src="assets/photos/tower.jpg" alt="A tower block lit up at night, disappearing into mist" loading="lazy" width="1200" height="1200"></button><figcaption>02 &nbsp; / &nbsp; Night</figcaption></figure>
+<figure data-enter><button aria-label="Enlarge photo 3"><img src="assets/photos/wedding.jpg" alt="A bride and groom under festival lights" loading="lazy" width="1200" height="800"></button><figcaption>03 &nbsp; / &nbsp; Weddings</figcaption></figure>
+<figure data-enter><button aria-label="Enlarge photo 4"><img src="assets/photos/portrait.jpg" alt="A little boy at a birthday party with balloons" loading="lazy" width="1200" height="801"></button><figcaption>04 &nbsp; / &nbsp; Portraits</figcaption></figure>
+<figure data-enter><button aria-label="Enlarge photo 5"><img src="assets/photos/food.jpg" alt="A gloved hand finishing a grilled sandwich" loading="lazy" width="1200" height="840"></button><figcaption>05 &nbsp; / &nbsp; Food</figcaption></figure>
+<figure data-enter><button aria-label="Enlarge photo 6"><img src="assets/photos/interior-nursery.jpg" alt="A nursery with a grey armchair and a yellow pouffe" loading="lazy" width="800" height="1200"></button><figcaption>06 &nbsp; / &nbsp; Interiors</figcaption></figure>
+<figure data-enter><button aria-label="Enlarge photo 7"><img src="assets/photos/interior-bedroom.jpg" alt="A child’s bedroom with a pink bed and a play mat" loading="lazy" width="800" height="1200"></button><figcaption>07 &nbsp; / &nbsp; Interiors</figcaption></figure>
+<figure data-enter><button aria-label="Enlarge photo 8"><img src="assets/photos/product.jpg" alt="A styled flat-lay of food and packaging on a wooden board" loading="lazy" width="1200" height="852"></button><figcaption>08 &nbsp; / &nbsp; Product</figcaption></figure>
+</div>
 </section>
-
-<nav class="band links" aria-label="Explore">
-  <div class="wrap">
-    <a href="#podcast">The Shahrukh Asif Podcast <span class="c"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
-    <a href="#photography">Photography <span class="c"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
-    <a href="https://uk.linkedin.com/in/shahrukhasif" rel="me">LinkedIn <span class="c"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></a>
-  </div>
-</nav>
-
-<!-- ============ PODCAST ============
-     To add an episode: copy an <article class="ep"> block and change the link, data-yt ID, image and text. -->
-<section class="band" id="podcast" style="padding-top:0">
-  <div class="wrap">
-    <div class="pod-head">
-      <div>
-        <h2>The Shahrukh Asif Podcast</h2>
-        <div class="tagrow"><span>اردو</span><span>English</span><span>21 episodes</span></div>
-      </div>
-      <p>Conversations for people in Pakistan and South Asians abroad, with questions anyone can relate to: the beliefs we inherit, what changes when you move countries, why we start over, and what ambition costs. Serious, with room to laugh.</p>
-    </div>
-    <div class="eps">
-      <article class="ep tilt">
-        <a class="still" href="https://www.youtube.com/watch?v=3WCIahE9Phs" data-yt="3WCIahE9Phs" aria-label="Play the conversation with Dr Ahmed">
-          <img src="assets/ep-dr-ahmed.jpg" alt="Episode thumbnail: Dr Ahmed laughing beside me, captioned Who let this doctor do comedy?" loading="lazy" width="1280" height="720">
-          <span class="pbtn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.8v16.4c0 .8.9 1.3 1.6.9l13-8.2c.6-.4.6-1.4 0-1.8l-13-8.2C6.9 2.5 6 3 6 3.8z"/></svg></span>
-        </a>
-        <h3>What does a psychiatrist learn from doing stand-up?</h3>
-        <p>Dr Ahmed, a UK psychiatrist and comedian, on mental health, social anxiety, belief and starting over.</p>
-      </article>
-      <article class="ep tilt">
-        <a class="still" href="https://www.youtube.com/watch?v=VizD6eyTnxI" data-yt="VizD6eyTnxI" aria-label="Play the conversation with Ahmed Khilji">
-          <img src="assets/ep-ahmed-khilji.jpg" alt="Episode thumbnail: me and Ahmed Khilji, captioned Dad’s money or self-made?" loading="lazy" width="1280" height="720">
-          <span class="pbtn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.8v16.4c0 .8.9 1.3 1.6.9l13-8.2c.6-.4.6-1.4 0-1.8l-13-8.2C6.9 2.5 6 3 6 3.8z"/></svg></span>
-        </a>
-        <h3>What happens when you keep chasing the next thing?</h3>
-        <p>Ahmed Khilji on ambition, family privilege, and building a business between London and Pakistan.</p>
-      </article>
-      <article class="ep tilt">
-        <a class="still" href="https://www.youtube.com/watch?v=Owpurtmq2HA" data-yt="Owpurtmq2HA" aria-label="Play: Do You Still Call Your Boss “Sir”?">
-          <img src="assets/ep-sound-confident.jpg" alt="Episode thumbnail captioned Karachi to Bentley" loading="lazy" width="1280" height="720">
-          <span class="pbtn" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3.8v16.4c0 .8.9 1.3 1.6.9l13-8.2c.6-.4.6-1.4 0-1.8l-13-8.2C6.9 2.5 6 3 6 3.8z"/></svg></span>
-        </a>
-        <h3>What do you say when you need the job more than they need you?</h3>
-        <p>Referrals, interviews, and what it took to leave Pakistan and start again.</p>
-      </article>
-    </div>
-    <div class="allh">
-      <h3>All 21 episodes</h3>
-      <a class="grey small" href="https://www.youtube.com/@shahrukhasif">Subscribe on YouTube</a>
-    </div>
-    <ol class="list" id="eplist">
-        <li><a href="https://www.youtube.com/watch?v=3WCIahE9Phs"><img src="assets/eps/3WCIahE9Phs.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">Somehow, This Counts as Life Advice | When Doctors Do Comedy</span><span class="em"><time datetime="2026-11-23">23 Nov 2026</time> · 1 hr 12 min</span></a></li>
-        <li><a href="https://www.youtube.com/watch?v=_CmrOG9emZY"><img src="assets/eps/_CmrOG9emZY.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">Why We Miss Pakistan But Struggle to Live There Again</span><span class="em"><time datetime="2026-09-23">23 Sep 2026</time> · 1 hr 9 min</span></a></li>
-        <li><a href="https://www.youtube.com/watch?v=O6QkwrqA2iI"><img src="assets/eps/O6QkwrqA2iI.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">How He Landed the Google Job from Islamabad</span><span class="em"><time datetime="2026-09-04">4 Sep 2026</time> · 1 hr 15 min</span></a></li>
-        <li><a href="https://www.youtube.com/watch?v=RdBNVXjXb7Y"><img src="assets/eps/RdBNVXjXb7Y.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">He Arrived at 15 — Built The World’s Biggest Pakistani Restaurant in the UK</span><span class="em"><time datetime="2026-07-28">28 Jul 2026</time> · 1 hr 17 min</span></a></li>
-        <li><a href="https://www.youtube.com/watch?v=VizD6eyTnxI"><img src="assets/eps/VizD6eyTnxI.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">“I Don’t Like My Own Ambition” — A 23-Year-Old Millionaire | Ahmed Khilji</span><span class="em"><time datetime="2026-06-25">25 Jun 2026</time> · 1 hr 45 min</span></a></li>
-        <li><a href="https://www.youtube.com/watch?v=OY72kTGawcY"><img src="assets/eps/OY72kTGawcY.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">Parenting Like Our Parents Is Failing — Raising Kids Between Two Cultures</span><span class="em"><time datetime="2026-06-16">16 Jun 2026</time> · 51 min</span></a></li>
-        <li class="more"><a href="https://www.youtube.com/watch?v=Owpurtmq2HA"><img src="assets/eps/Owpurtmq2HA.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">Do You Still Call Your Boss “Sir”?</span><span class="em"><time datetime="2026-05-26">26 May 2026</time> · 1 hr 2 min</span></a></li>
-        <li class="more"><a href="https://www.youtube.com/watch?v=sD45AMaO1bM"><img src="assets/eps/sD45AMaO1bM.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">She Left Karachi, Became a SVP at a London Bank — Then Told Me Why We’re All Broke</span><span class="em"><time datetime="2026-05-05">5 May 2026</time> · 54 min</span></a></li>
-        <li class="more"><a href="https://www.youtube.com/watch?v=NjgQtR4zfdQ"><img src="assets/eps/NjgQtR4zfdQ.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">They Said I’d End Up a Watchman. I’m in London Now.</span><span class="em"><time datetime="2025-10-27">27 Oct 2025</time> · 1 hr 43 min</span></a></li>
-        <li class="more"><a href="https://www.youtube.com/watch?v=nlWzIL7GRl4"><img src="assets/eps/nlWzIL7GRl4.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">My Life as a British Pakistani</span><span class="em"><time datetime="2025-09-23">23 Sep 2025</time> · 1 hr 27 min</span></a></li>
-        <li class="more"><a href="https://www.youtube.com/watch?v=JRxhqjzFn1g"><img src="assets/eps/JRxhqjzFn1g.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">She Got a Job in London on Day One. Without Trying.</span><span class="em"><time datetime="2025-09-16">16 Sep 2025</time> · 1 hr 37 min</span></a></li>
-        <li class="more"><a href="https://www.youtube.com/watch?v=fPsXvkfbmBY"><img src="assets/eps/fPsXvkfbmBY.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">Our Parents Are Not Our Duty</span><span class="em"><time datetime="2025-09-05">5 Sep 2025</time> · 1 hr 7 min</span></a></li>
-        <li class="more"><a href="https://www.youtube.com/watch?v=hab2Ml7xgH4"><img src="assets/eps/hab2Ml7xgH4.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">£2.99 Viral Pehlwaan Biryani: The Story of Ustad Zafar Pehlwan on Ilford Lane</span><span class="em"><time datetime="2025-08-23">23 Aug 2025</time> · 1 hr 22 min</span></a></li>
-        <li class="more"><a href="https://www.youtube.com/watch?v=DTA3R64F3pU"><img src="assets/eps/DTA3R64F3pU.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">Improve Your Communication and Emotional Intelligence — Adeel Hashmi on Building Real Connections</span><span class="em"><time datetime="2025-07-27">27 Jul 2025</time> · 1 hr 7 min</span></a></li>
-        <li class="more"><a href="https://www.youtube.com/watch?v=FisRVOhhLzo"><img src="assets/eps/FisRVOhhLzo.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">Iranian Intelligence Stopped Me. I Wasn’t Ready.</span><span class="em"><time datetime="2025-07-05">5 Jul 2025</time> · 1 hr 30 min</span></a></li>
-        <li class="more"><a href="https://www.youtube.com/watch?v=H92Baubn8xQ"><img src="assets/eps/H92Baubn8xQ.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">From Acting to Inner Growth — Farhan Ahmed Malhi’s Life Philosophy</span><span class="em"><time datetime="2025-06-19">19 Jun 2025</time> · 58 min</span></a></li>
-        <li class="more"><a href="https://www.youtube.com/watch?v=vk0gITx01Cc"><img src="assets/eps/vk0gITx01Cc.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">Latest UK Immigration Updates and Changes in 2025</span><span class="em"><time datetime="2025-06-09">9 Jun 2025</time> · 1 hr 21 min</span></a></li>
-        <li class="more"><a href="https://www.youtube.com/watch?v=G3SatRHF-JY"><img src="assets/eps/G3SatRHF-JY.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">IVF Myths, Family Struggles and New Beginnings: A Doctor’s Real Story</span><span class="em"><time datetime="2025-05-31">31 May 2025</time> · 1 hr 43 min</span></a></li>
-        <li class="more"><a href="https://www.youtube.com/watch?v=pFNuQDR6jlk"><img src="assets/eps/pFNuQDR6jlk.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">Going Back to Pakistan Changed How I See Myself</span><span class="em"><time datetime="2025-05-15">15 May 2025</time> · 2 hr 8 min</span></a></li>
-        <li class="more"><a href="https://www.youtube.com/watch?v=EPy2xFe5Nv8"><img src="assets/eps/EPy2xFe5Nv8.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">Was Moving to the UK Worth What It Cost Me?</span><span class="em"><time datetime="2025-05-08">8 May 2025</time> · 49 min</span></a></li>
-        <li class="more"><a href="https://www.youtube.com/watch?v=d-a6YF5n09s"><img src="assets/eps/d-a6YF5n09s.jpg" alt="" loading="lazy" width="320" height="180"><span class="et">I Couldn’t Speak One Full Sentence in English.</span><span class="em"><time datetime="2025-05-03">3 May 2025</time> · 1 hr 6 min</span></a></li>
-    </ol>
-    <button type="button" class="pill blue more-btn" id="moreEps" aria-expanded="false"><span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 3v10M4 9l4 4 4-4"/></svg></span>Show all 21 episodes</button>
-  </div>
-</section>
-
-<!-- ============ PHOTOGRAPHY ============
-     To add a photo: copy a <figure> and put the file in assets/photos/ -->
-<section class="band photo" id="photography">
-  <div class="wrap">
-    <div class="ghead">
-      <div>
-        <h2>Photography</h2>
-        <p>Weddings, portraits, interiors, food and London at night.</p>
-      </div>
-      <div class="arrows">
-        <button type="button" id="prev" aria-label="Previous photos"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 3 5 8l5 5"/></svg></button>
-        <button type="button" id="next" aria-label="Next photos"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 3 5 5-5 5"/></svg></button>
-      </div>
-    </div>
-    <div class="gallery" id="gallery" tabindex="0" aria-label="My photography">
-      <figure><img src="assets/photos/wedding.jpg" alt="A bride and groom under festival lights" loading="lazy" width="1200" height="800"><figcaption>Weddings</figcaption></figure>
-      <figure><img src="assets/photos/london-night.jpg" alt="A crowded London street at night under Christmas lights" loading="lazy" width="1200" height="1200"><figcaption>London</figcaption></figure>
-      <figure><img src="assets/photos/portrait.jpg" alt="A little boy at a birthday party with balloons" loading="lazy" width="1200" height="801"><figcaption>Portraits</figcaption></figure>
-      <figure><img src="assets/photos/interior-nursery.jpg" alt="A nursery with a grey armchair and a yellow pouffe" loading="lazy" width="800" height="1200"><figcaption>Interiors</figcaption></figure>
-      <figure><img src="assets/photos/food.jpg" alt="A gloved hand finishing a grilled sandwich" loading="lazy" width="1200" height="840"><figcaption>Food</figcaption></figure>
-      <figure><img src="assets/photos/tower.jpg" alt="A tower block lit up at night, disappearing into mist" loading="lazy" width="1200" height="1200"><figcaption>Night</figcaption></figure>
-      <figure><img src="assets/photos/interior-bedroom.jpg" alt="A child’s bedroom with a pink bed and a play mat" loading="lazy" width="800" height="1200"><figcaption>Interiors</figcaption></figure>
-      <figure><img src="assets/photos/product.jpg" alt="A styled flat-lay of food and packaging on a wooden board" loading="lazy" width="1200" height="852"><figcaption>Product</figcaption></figure>
-    </div>
-  </div>
-</section>
-
-<!-- ============ CONTACT ============ -->
-<section class="band contact" id="contact">
-  <div class="wrap">
-    <h2>I’d love to hear from you</h2>
-    <div>
-      <p>Want to talk about YouTube, suggest someone I should interview, or just say hi? LinkedIn is the easiest place to find me for now.</p>
-      <a class="pill blue" href="https://uk.linkedin.com/in/shahrukhasif" rel="me"><span class="arr"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span>Say hello on LinkedIn</a>
-      <div class="slot"><b>Draft: email and Instagram.</b> Add the contact email and the Instagram account you want on the site.</div>
-    </div>
-  </div>
-</section>
-</main>
-
-<footer class="foot">
-  <div class="meta"><span>Shahrukh Asif · London</span><span>© 2026</span></div>
-  <div class="giant" aria-hidden="true">Shahrukh Asif</div>
-</footer>
-
-<dialog id="lb"><button type="button" id="lbx" aria-label="Close">×</button><img id="lbi" alt=""></dialog>
-
+<section class="section ink" id="contact">
+<div class="rail micro" data-enter><span>04 &nbsp; / &nbsp; Contact</span><a href="#top">Back to top ↑</a></div>
+<div data-enter><h2>Let’s <em>talk.</em></h2>
+<p>Have a guest in mind, a YouTube project or a question for me?</p>
+<a class="cta" href="https://uk.linkedin.com/in/shahrukhasif" rel="me">Say hello on LinkedIn <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></a></div>
+<footer class="micro"><span>© 2026 Shahrukh Asif</span><a href="https://www.youtube.com/@shahrukhasif">YouTube <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></a></footer>
+</section></main>
+<dialog id="lightbox" aria-label="Photo viewer"><form method="dialog"><button aria-label="Close photograph" class="round"><svg aria-hidden="true" class="icon close"><use href="#close"/></svg></button></form><img alt=""><div class="row"><span class="micro"></span><button class="round prev" aria-label="Previous photo"><svg aria-hidden="true" class="icon left"><use href="#arrow"/></svg></button><button class="round next" aria-label="Next photo"><svg aria-hidden="true" class="icon right"><use href="#arrow"/></svg></button></div></dialog>
+<dialog id="player" aria-label="Play episode"><form method="dialog"><button aria-label="Close video" class="round"><svg aria-hidden="true" class="icon close"><use href="#close"/></svg></button></form><div id="video"></div><a class="roundlink" target="_blank" rel="noopener">Watch on YouTube <svg aria-hidden="true" class="icon up"><use href="#arrow"/></svg></a></dialog>
 <script>
-{
-  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-  // Header turns solid once you scroll past the photo
-  const hdr = document.getElementById('hdr');
-  const onScroll = () => hdr.classList.toggle('solid', scrollY > innerHeight * 0.75);
-  addEventListener('scroll', onScroll, { passive: true });
-  onScroll();
-
-  // Hand-drawn strokes draw in when they come into view
-  const draws = document.querySelectorAll('.draw');
-  if ('IntersectionObserver' in window) {
-    const seen = new IntersectionObserver(es => {
-      for (const e of es) if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); }
-    }, { threshold: 0.3 });
-    draws.forEach(d => seen.observe(d));
-  } else draws.forEach(d => d.classList.add('in'));
-
-  // Pinned photos drift at different speeds as you scroll; hero photo follows the mouse a little
-  const pins = [...document.querySelectorAll('.pin[data-depth]')].map(el => ({ el, d: +el.dataset.depth, r: el.style.transform }));
-  const ph = document.getElementById('ph');
-  if (!calm) {
-    let ticking = false;
-    const drift = () => {
-      for (const p of pins) {
-        const r = p.el.getBoundingClientRect();
-        const k = (r.top + r.height / 2 - innerHeight / 2) / innerHeight;
-        p.el.style.transform = `translateY(${(innerWidth < 600 ? 0 : k * p.d).toFixed(1)}px) ${p.r}`;
-      }
-      ticking = false;
-    };
-    addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(drift); } }, { passive: true });
-    drift();
-    if (fine) {
-      addEventListener('pointermove', e => {
-        if (scrollY > innerHeight) return;
-        const x = e.clientX / innerWidth - 0.5, y = e.clientY / innerHeight - 0.5;
-        ph.style.transform = `translate3d(${(-x * 16).toFixed(1)}px,${(-y * 10).toFixed(1)}px,0)`;
-      }, { passive: true });
-      for (const c of document.querySelectorAll('.tilt')) {
-        c.addEventListener('pointermove', e => {
-          const r = c.getBoundingClientRect();
-          const x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
-          c.style.transform = `rotateX(${((0.5 - y) * 6).toFixed(2)}deg) rotateY(${((x - 0.5) * 8).toFixed(2)}deg)`;
-        });
-        c.addEventListener('pointerleave', () => { c.style.transform = ''; });
-      }
-    }
-  }
-
-  // Episode list: show the first six, the rest on request
-  const more = document.getElementById('moreEps'), list = document.getElementById('eplist');
-  more.addEventListener('click', () => {
-    const open = list.classList.toggle('open');
-    more.setAttribute('aria-expanded', open);
-    more.lastChild.textContent = open ? 'Show fewer' : 'Show all ' + list.children.length + ' episodes';
-    more.querySelector('svg').style.transform = open ? 'rotate(180deg)' : '';
-  });
-
-  // Photography: arrows, keyboard, lightbox
-  const g = document.getElementById('gallery');
-  const by = d => g.scrollBy({ left: d * g.clientWidth * 0.8, behavior: calm ? 'auto' : 'smooth' });
-  document.getElementById('prev').addEventListener('click', () => by(-1));
-  document.getElementById('next').addEventListener('click', () => by(1));
-  g.addEventListener('keydown', e => { if (e.key === 'ArrowRight') by(1); if (e.key === 'ArrowLeft') by(-1); });
-  const lb = document.getElementById('lb'), lbi = document.getElementById('lbi');
-  for (const f of g.querySelectorAll('figure')) {
-    f.addEventListener('click', () => {
-      const im = f.querySelector('img');
-      lbi.src = im.src; lbi.alt = im.alt;
-      if (lb.showModal) lb.showModal();
-    });
-  }
-  document.getElementById('lbx').addEventListener('click', () => lb.close());
-  lb.addEventListener('click', e => { if (e.target === lb) lb.close(); });
-
-  // Episodes: on the live site, play inline; elsewhere the link opens YouTube.
-  if (/(^|\.)shahrukhasif\.com$|^localhost$|^127\./.test(location.hostname)) {
-    for (const a of document.querySelectorAll('a.still[data-yt]')) {
-      a.addEventListener('click', e => {
-        e.preventDefault();
-        const f = document.createElement('iframe');
-        f.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.yt + '?autoplay=1&cc_load_policy=1';
-        f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen';
-        f.title = a.getAttribute('aria-label');
-        f.style.cssText = 'display:block;width:100%;aspect-ratio:16/9;border-radius:14px;border:0';
-        a.replaceWith(f);
-      });
-    }
-  }
+(()=>{
+const $=(s,r=document)=>r.querySelector(s),all=(s,r=document)=>Array.from(r.querySelectorAll(s));
+const calm=matchMedia('(prefers-reduced-motion:reduce)'),pad=n=>String(n).padStart(2,'0');
+const reveal=all('[data-enter]');
+if(window.IntersectionObserver){
+ const seen=new IntersectionObserver(entries=>{for(const e of entries)if(e.isIntersecting){e.target.classList.add('in');seen.unobserve(e.target)}},{rootMargin:'0px 0px -4%'});
+ reveal.forEach(el=>seen.observe(el));
+}else reveal.forEach(el=>el.classList.add('in'));
+function animate(el,from){if(!calm.matches&&el.animate)el.animate([from,{transform:'none',opacity:1}],{duration:620,easing:'cubic-bezier(.21,.83,.26,1)'})}
+const clock=new Intl.DateTimeFormat('en-GB',{hour:'2-digit',minute:'2-digit',timeZone:'Europe/London'});
+function london(){$('#clock').textContent=clock.format(new Date())}
+london();setInterval(london,15000);
+const head=$('header'),hero=$('.hero'),links=all('nav a'),sections=links.map(a=>$(a.hash)),menu=$('#menu');
+function toggle(open){head.classList.toggle('open',open);menu.setAttribute('aria-expanded',String(open));menu.firstChild.textContent=open?'Close ':'Menu '}
+menu.onclick=()=>toggle(!head.classList.contains('open'));
+head.addEventListener('click',e=>{if(e.target.closest('a'))toggle(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&head.classList.contains('open')){toggle(false);menu.focus()}});
+let tick=false;
+function render(){
+ tick=false;
+ const max=document.documentElement.scrollHeight-innerHeight,y=Math.max(scrollY,0),h=hero.offsetHeight;
+ let active=sections.map(s=>s.offsetTop).filter(v=>v<=y+innerHeight*.4).length-1;
+ if(y>=max-2)active=3;
+ links.forEach((a,i)=>a.classList.toggle('current',i===active));
+ head.classList.toggle('solid',y>50);
+ head.style.setProperty('--progress',Math.min(y/Math.max(1,max),1));
+ if(y<=h)hero.style.setProperty('--drift',calm.matches?'0px':y*.15+'px');
 }
-</script>
-</body>
-</html>
+function queue(){if(!tick){tick=true;requestAnimationFrame(render)}}
+addEventListener('scroll',queue,{passive:true});addEventListener('resize',()=>{if(innerWidth>850)toggle(false);queue()});render();
+function select(btn){all('button',btn.parentNode).forEach(b=>b.setAttribute('aria-pressed',b===btn))}
+function swipe(el,fn){
+ let x,y;
+ el.addEventListener('touchstart',e=>{x=e.touches[0].clientX;y=e.touches[0].clientY},{passive:true});
+ el.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-x,dy=e.changedTouches[0].clientY-y;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.6)fn(dx<0?1:-1)},{passive:true})
+}
+function arrows(el,fn){$('.prev',el).onclick=()=>fn(-1);$('.next',el).onclick=()=>fn(1)}
+const chapters=all('#chapters article'),buttons=all('.story .tabs button'),stack=$('.print');
+let chapter=0;
+function turn(n){
+ const next=(n+3)%3;if(next===chapter)return;
+ const dir=n>chapter?1:-1;
+ chapter=next;select(buttons[next]);chapters.forEach((a,i)=>a.hidden=i!==next);
+ $('#count').textContent=pad(next+1)+' / 03';
+ const photos=all('img',stack),target=photos.find(img=>img.src.includes(['london-night','wedding','portrait'][next]));
+ stack.append(target);
+ if(!calm.matches&&target.animate)target.animate([{transform:'translateX('+dir*30+'%) rotate('+dir*19+'deg) scale(.86)',opacity:.2},{transform:'rotate(-4deg)',opacity:1}],{duration:770,easing:'cubic-bezier(.2,.85,.25,1)'});
+ animate(chapters[next],{transform:'translateY(15px)',opacity:0});queue()
+}
+buttons.forEach((btn,i)=>btn.onclick=()=>turn(i));arrows($('.story'),d=>turn(chapter+d));
+stack.onclick=()=>turn(chapter+1);swipe(stack,d=>turn(chapter+d));
+const picks=[['Dr Ahmed','3WCIahE9Phs','dr-ahmed'],['Ahmed Khilji','VizD6eyTnxI','ahmed-khilji'],['Work and confidence','Owpurtmq2HA','sound-confident']];
+let featured=0;
+function feature(d){
+ featured=(featured+d+3)%3;
+ const [name,id,image]=picks[featured],link=$('.cover a'),pic=$('img',link);
+ link.href='https://www.youtube.com/watch?v='+id;link.setAttribute('aria-label','Watch episode · '+name);
+ pic.src='assets/ep-'+image+'.jpg';pic.alt=name;
+ $('#featureName').textContent=pad(featured+1)+' / 03 · '+name;
+ animate(link,{transform:'translateX('+d*9+'%) rotate('+d*3+'deg)',opacity:0});
+ if(!calm.matches&&$('.vinyl').animate)$('.vinyl').animate([{transform:'rotate(0)'},{transform:'rotate(180deg)'}],{duration:940})
+}
+arrows($('.feature'),feature);swipe($('.cover'),feature);
+const rows=all('#eplist li'),q=$('#query'),topics=all('.filters .tabs button'),saved=$('#saved'),more=$('#more'),empty=$('.empty');
+let topic='All',onlySaved=false,expanded=false,fav=new Set(),stored=true;
+try{fav=new Set(JSON.parse(localStorage.getItem('sa-episodes')||'[]'))}catch{stored=false}
+const key=row=>$('a',row).href.split('v=')[1];
+function filter(){
+ const terms=q.value.toLowerCase().trim().split(/\s+/).filter(Boolean);
+ let count=0;
+ rows.forEach(row=>{
+  let liked=fav.has(key(row)),text=[$('.em',row).textContent,$('.et',row).textContent,row.dataset.guest,row.dataset.topic].join(' ').toLowerCase();
+  const match=(!onlySaved||liked)&&(topic==='All'||row.dataset.topic.includes(topic))&&terms.every(s=>text.includes(s));
+  if(match)count++;
+  row.hidden=!match||(!expanded&&count>6);
+  $('button',row).setAttribute('aria-pressed',liked);
+ });
+ saved.setAttribute('aria-pressed',onlySaved);$('span',saved).textContent=rows.filter(r=>fav.has(key(r))).length;
+ $('.status').textContent=(terms.length||topic!=='All'||onlySaved?count+' episode'+(count!==1?'s':'')+' found. ':'')+(!stored?'Saves last for this visit only.':'');
+ empty.hidden=count!==0;
+ $('p',empty).textContent=onlySaved&&!fav.size?'Use the bookmark beside an episode to save it here.':'No episodes match these filters.';
+ more.hidden=count<=6;more.setAttribute('aria-expanded',expanded);more.firstChild.textContent=expanded?'Show fewer ':'Show all '+count+' episodes ';
+ $('svg',more).style.transform=expanded?'rotate(-90deg)':'';queue()
+}
+function refresh(){expanded=false;filter();animate($('#eplist'),{opacity:0,transform:'translateY(8px)'})}
+topics.forEach(b=>b.onclick=()=>{select(b);topic=b.textContent;refresh()});
+saved.onclick=()=>{onlySaved=!onlySaved;refresh()};
+q.oninput=refresh;
+$('.empty button').onclick=()=>{q.value='';onlySaved=false;topics[0].click();q.focus()};
+more.onclick=()=>{expanded=!expanded;filter();if(!expanded)$('.archive').scrollIntoView();else $('a',rows.filter(r=>!r.hidden)[6]).focus({preventScroll:true})};
+rows.forEach(row=>$('button',row).onclick=()=>{
+ const id=key(row);if(fav.has(id))fav.delete(id);else fav.add(id);
+ try{localStorage.setItem('sa-episodes',JSON.stringify([...fav]))}catch{stored=false}
+ filter();if(row.hidden)saved.focus({preventScroll:true});
+});
+filter();
+const player=$('#player'),light=$('#lightbox');
+all('[data-play]').forEach(link=>link.onclick=e=>{
+ if(!player.showModal||e.metaKey||e.ctrlKey||e.shiftKey)return;
+ e.preventDefault();
+ const iframe=document.createElement('iframe');
+ iframe.title='The Shahrukh Asif Podcast';iframe.allow='autoplay; fullscreen; picture-in-picture';iframe.allowFullscreen=true;
+ iframe.referrerPolicy='strict-origin-when-cross-origin';iframe.src='https://www.youtube-nocookie.com/embed/'+new URL(link.href).searchParams.get('v')+'?autoplay=1&playsinline=1';
+ $('#video').replaceChildren(iframe);$('a',player).href=link.href;player.showModal()
+});
+player.onclose=()=>$('#video').replaceChildren();
+for(const modal of [player,light])modal.addEventListener('click',e=>{if(e.target===modal)modal.close()});
+const pictures=all('.gallery figure'),gallery=$('.gallery');let index=0;
+all('.photos-title button').forEach((b,i)=>b.onclick=()=>{
+ const before=pictures.map(f=>f.getBoundingClientRect());select(b);gallery.classList.toggle('grid',!!i);
+ pictures.forEach((f,n)=>{const rect=f.getBoundingClientRect();if(rect.top<innerHeight+100){f.classList.add('in');animate(f,{transform:'translate('+(before[n].x-rect.x)+'px,'+(before[n].y-rect.y)+'px) scale('+(before[n].width/rect.width)+')',opacity:.52})}});queue()
+});
+function view(i){
+ index=(i+pictures.length)%pictures.length;
+ const original=$('img',pictures[index]),display=$('img',light);
+ display.src=original.src;display.alt=original.alt;
+ $('.micro',light).textContent=$('figcaption',pictures[index]).textContent;
+ if(!light.open)light.showModal();animate(display,{opacity:0,transform:'scale(.965)'})
+}
+pictures.forEach((f,i)=>$('button',f).onclick=()=>view(i));
+arrows(light,d=>view(index+d));swipe($('img',light),d=>view(index+d));
+light.onkeydown=e=>{if(e.key==='ArrowLeft')view(index-1);if(e.key==='ArrowRight')view(index+1)}
+})();
+
+</script></body></html>
