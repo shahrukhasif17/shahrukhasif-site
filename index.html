@@ -116,17 +116,26 @@ nav a:hover{background:rgba(127,127,127,.2)}
 nav .li{background:var(--yellow);color:var(--black);margin-left:8px}
 nav .li:hover{background:#fff000}
 
-/* hero */
-.hero{position:relative;height:min(100svh,920px);min-height:620px;overflow:hidden;background:#222;color:#fff;display:flex;align-items:flex-end;padding:0 var(--pad) clamp(36px,5vw,72px)}
-.ph{position:absolute;left:0;top:min(0px,calc(min(100svh,920px) - .49*max(130vw,1400px)));width:max(130vw,1400px)}
-.ph img{width:100%;height:auto}
+/* hero: the cutout's right and bottom edges are cropped in the photo, so it must stay on the right and bottom edges of the section */
+.hero{position:relative;--h:min(100svh,920px);height:var(--h);min-height:620px;overflow:hidden;background:radial-gradient(120% 90% at 78% 60%,#3a3820,#1d1d1f 55%,#121214);color:#fff;display:flex;align-items:flex-end;padding:0 var(--pad) clamp(36px,5vw,72px)}
+.ph{position:absolute;right:-3vw;bottom:0;width:min(66vw,calc(1.06*max(var(--h),620px)));aspect-ratio:1548/989}
+.ph img{position:absolute;inset:0;width:100%;height:100%;animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
 .ph svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.ph path{fill:none;stroke:#fff;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
-.ph text{font-family:var(--marker);font-size:86px;fill:#fff}
-.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(15,15,17,.86),rgba(15,15,17,.62) 38%,transparent 66%),linear-gradient(rgba(15,15,17,.5),transparent 22%)}
+.graph{transform:translate(-75px,26px)}
+.sun{transform-box:fill-box;transform-origin:center;animation:grow .9s cubic-bezier(.2,.7,.2,1) both}
+.draw{fill:none;stroke:var(--black);stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+.draw path{stroke-dasharray:1;animation:draw .5s .5s ease-out both}
+.draw .curve{stroke-width:13;animation-duration:1.5s;animation-delay:.9s}
+.draw .ring{animation-delay:2.3s}
+.draw .arrow{animation-delay:2.7s;animation-duration:.35s}
+.say{font-family:var(--marker);font-size:62px;fill:var(--black);animation:show .3s 2.9s both}
+@keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes show{from{opacity:0}}
+@keyframes grow{from{transform:scale(.86);opacity:0}}
+@keyframes rise{from{transform:translateY(26px);opacity:0}}
 .hero .in{position:relative;width:100%;max-width:1240px;margin:0 auto}
-.hero h1{font-size:clamp(50px,7.6vw,112px);letter-spacing:-.05em;line-height:.94;max-width:6.4em}
-.hero p{font-size:clamp(18px,1.6vw,22px);line-height:1.42;max-width:31em;margin:22px 0 26px}
+.hero h1{font-size:clamp(50px,7.2vw,108px);letter-spacing:-.05em;line-height:.94;max-width:5em}
+.hero p{font-size:clamp(18px,1.5vw,21px);line-height:1.42;max-width:23em;margin:22px 0 26px}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
 
 /* numbers */
@@ -222,9 +231,10 @@ nav .li:hover{background:#fff000}
   body{font-size:17px}
   nav a:not(.li){display:none}
   .hero{height:auto;min-height:0;display:block;padding:0;background:var(--black)}
-  .ph{position:relative;top:0;width:auto;height:112vw;max-height:520px;overflow:hidden}
-  .ph .pic{position:absolute;width:175%;left:-42%;top:-14vw}
-  .shade{background:linear-gradient(rgba(15,15,17,.5),transparent 90px)}
+  .ph{position:relative;right:auto;left:-13vw;width:142vw;margin-top:0;padding-top:42vw;aspect-ratio:auto;height:calc(42vw + 90.7vw)}
+  .ph img,.ph svg{inset:auto 0 0;height:90.7vw}
+  .sun{r:600px;cy:350px}
+  .graph{transform:translate(215px,-40px) scale(.72)}
   .hero .in{padding:28px var(--pad) 44px}
   .hero h1{font-size:clamp(46px,14.5vw,70px)}
   .hero .acts .btn{flex:1 1 auto;justify-content:center}
@@ -232,9 +242,14 @@ nav .li:hover{background:#fff000}
   .steps div{grid-template-columns:minmax(0,1fr);gap:1px}
   .scripts li{font-size:28px}
 }
-@media(min-width:701px){.ph .pic{position:relative}}
-@media(min-width:701px) and (max-width:1100px){.hero p{max-width:22em}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+@media(min-width:701px) and (max-width:1100px){
+  .hero{--h:min(100svh,calc(68vw + 180px))}
+  .hero p{font-size:18px;max-width:17em}
+  .hero .acts{flex-direction:column;align-items:flex-start}
+  .ph{right:-12vw}
+  .graph{transform:translate(17px,0) scale(.85)}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
@@ -253,15 +268,23 @@ nav .li:hover{background:#fff000}
 
 <!-- ============ HERO ============ -->
 <section class="hero">
-  <div class="ph"><div class="pic">
-    <img src="assets/hero-1800.jpg" srcset="assets/hero-1000.jpg 1000w, assets/hero-1800.jpg 1800w" sizes="(max-width:700px) 175vw, 130vw" alt="Shahrukh Asif in a black jacket, looking up, in front of a graffiti wall" width="1800" height="1800" fetchpriority="high">
-    <svg viewBox="0 0 2400 2400" aria-hidden="true">
-      <path d="M1090 690C1180 600 1400 610 1450 760C1500 920 1400 1060 1250 1070C1090 1080 1010 950 1030 820C1045 730 1120 670 1210 660"/>
-      <path d="M1640 740C1590 735 1540 760 1500 805M1500 805l8-58M1500 805l58-10"/>
-      <text x="1665" y="765">me</text>
+  <div class="ph">
+    <svg viewBox="0 0 1548 989" aria-hidden="true">
+      <defs><linearGradient id="sun" x1="0" y1="0" x2=".35" y2="1"><stop offset="0" stop-color="#fff04a"/><stop offset=".45" stop-color="#ffe600"/><stop offset="1" stop-color="#f2b600"/></linearGradient></defs>
+      <circle class="sun" cx="830" cy="330" r="640" fill="url(#sun)"/>
+      <!-- He is looking at this: a retention graph, and the point where people leave. -->
+      <g class="graph">
+        <g class="draw">
+          <path pathLength="1" d="M742-120C736 20 742 150 738 282C900 276 1080 284 1262 277"/>
+          <path class="curve" pathLength="1" d="M760-88C812-84 838-76 862-30C892 32 900 104 958 128C1040 160 1130 150 1240 172"/>
+          <path class="ring" pathLength="1" d="M905-32C862-58 818-20 832 36C846 92 912 104 936 60C956 20 936-28 884-38"/>
+          <path class="arrow" pathLength="1" d="M1052-34C1022-40 990-30 964-6M964-6l12-34M964-6l36 4"/>
+        </g>
+        <text class="say" x="1066" y="-16">why here?</text>
+      </g>
     </svg>
-  </div></div>
-  <div class="shade"></div>
+    <img src="assets/hero-cutout-1548.webp" srcset="assets/hero-cutout-900.webp 900w, assets/hero-cutout-1548.webp 1548w" sizes="(max-width:700px) 140vw, 66vw" alt="Shahrukh Asif smiling at his podcast desk, with a microphone in front of him" width="1548" height="989" fetchpriority="high">
+  </div>
   <div class="in">
     <h1>I work out why people watch.</h1>
     <p>I’m Shahrukh. I look after YouTube channels at Moonbug Entertainment in London, across kids’ brands like CoComelon, Blippi and Little Baby Bum. I also host and make my own podcast.</p>
