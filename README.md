@@ -7,7 +7,7 @@ Everything lives in `index.html`. Each section starts with a comment like
 `<!-- ============ 3. CONVERSATIONS ============ -->` explaining what to change.
 
 - **Work:** each problem is an `<article class="case">`. Only publish Moonbug details that are already public or cleared.
-- **Episodes:** three featured ones are `<article class="ep">`; the full list is `<ol id="eplist">`.
+- **Episodes:** six picks with view counts, each an `<article class="ep">`. Every episode is listed in the JSON-LD block and `llms.txt`.
 - **Numbers:** the yellow strip near the top.
 - **Link preview:** `assets/og.jpg` (1200 x 630) is the picture LinkedIn shows.
 
